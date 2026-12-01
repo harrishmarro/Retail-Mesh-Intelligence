@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail-Mesh Knowledge Graph</title>
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#1d1f21;--muted:#5f6368;--line:#dedcd6;--accent:#1a6b5a;--accent-soft:#e3f1ed;--bad:#a8322d;--good:#1a6b5a;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#141516;--panel:#1d1f21;--ink:#e8e6e1;--muted:#a2a19c;--line:#34363a;--accent:#5fc3a8;--accent-soft:#1f3530;--bad:#f08a84;--good:#5fc3a8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px 24px 0;max-width:1200px;margin:auto}
+h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;color:var(--muted)}
+nav{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--muted);font:inherit;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+main{max-width:1200px;margin:auto;padding:20px 24px 48px}
+section[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.card h2{font-size:15px;margin:0 0 10px}
+.stat{font-size:28px;font-weight:600}
+.muted{color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel)}
+.scroll{overflow:auto;max-height:60vh}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--good);font-weight:600}.bad{color:var(--bad);font-weight:600}
+a.iri{color:var(--accent);text-decoration:none;font-family:var(--mono);font-size:12px;word-break:break-all;cursor:pointer}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+select,input,textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+textarea{font-family:var(--mono);font-size:13px;min-height:220px}
+button.run{margin-top:12px;background:var(--accent);color:var(--panel);border:0;border-radius:6px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+pre{font-family:var(--mono);font-size:12px;white-space:pre-wrap;word-break:break-all;margin:0}
+.desc{background:var(--accent-soft);border-radius:6px;padding:10px 12px;margin-top:10px;font-size:13px}
+.split{grid-template-columns:minmax(260px,340px) 1fr}
+@media (max-width:700px){.split{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
+.bar{height:8px;background:var(--accent);border-radius:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Retail-Mesh Knowledge Graph</h1>
+  <p>OWL ontology + RDF knowledge graph built from the reviewed CSV dataset, with OWL RL reasoning and SHACL validation. Read-only.</p>
+  <nav role="tablist">
+    <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-tab="queries" aria-selected="false">Named queries</button>
+    <button role="tab" data-tab="sparql" aria-selected="false">SPARQL</button>
+    <button role="tab" data-tab="resource" aria-selected="false">Resource</button>
+  </nav>
+</header>
+<main>
+<section id="overview">
+  <div class="grid" id="graphs"></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card"><h2>What reasoning adds</h2><p class="muted">Statements that exist only because of the ontology's property chains, inverse, symmetric/transitive properties, defined classes and the verified-identity rule.</p><div id="reasoning"></div></div>
+    <div class="card"><h2>Integrity checks (SPARQL ASK)</h2><div id="integrity"></div>
+      <h2 style="margin-top:18px">Downloads</h2>
+      <p><a class="iri" href="/ontology.ttl">ontology.ttl</a> · <a class="iri" href="/kg/asserted.ttl">asserted.ttl</a> · <a class="iri" href="/kg/inferred.ttl">inferred.ttl</a></p>
+      <p class="muted">SPARQL endpoint: <code>/sparql</code> (SPARQL 1.1 Protocol, queries only)</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Instances per class</h2><div class="scroll" id="classes"></div></div>
+</section>
+
+<section id="queries" hidden>
+  <div class="grid split">
+    <div class="card">
+      <label for="qname">Query</label><select id="qname"></select>
+      <div id="qdesc" class="desc"></div>
+      <div id="qparams"></div>
+      <button class="run" id="qrun">Run</button>
+      <details style="margin-top:12px"><summary class="muted">SPARQL text</summary><pre id="qtext"></pre></details>
+    </div>
+    <div class="card"><div id="qresult" class="scroll"></div></div>
+  </div>
+</section>
+
+<section id="sparql" hidden>
+  <div class="card">
+    <label for="sq">Query (SELECT, ASK, CONSTRUCT or DESCRIBE)</label>
+<textarea id="sq">PREFIX rm: <https://example.org/retail-mesh/vocab#>
+# Which customers used more than one provider? (rm:sameCustomerAs is inferred)
+SELECT ?customer (COUNT(DISTINCT ?provider) AS ?providers)
+WHERE {
+  ?account rm:displayName ?customer .
+  { ?account rm:accountHeldBy ?provider } UNION { ?account rm:sameCustomerAs/rm:accountHeldBy ?provider }
+}
+GROUP BY ?customer
+HAVING (COUNT(DISTINCT ?provider) > 1)
+ORDER BY DESC(?providers) ?customer</textarea>
+    <button class="run" id="srun">Run</button>
+  </div>
+  <div class="card" style="margin-top:16px"><div id="sresult" class="scroll"></div></div>
+</section>
+
+<section id="resource" hidden>
+  <div class="card">
+    <label for="iri">Resource IRI</label>
+    <input id="iri" value="https://example.org/retail-mesh/id/event-award/1">
+    <button class="run" id="rrun">Describe</button>
+  </div>
+  <div class="card" style="margin-top:16px"><div id="rresult" class="scroll"></div></div>
+</section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isIri = v => typeof v === 'string' && /^https?:\/\//.test(v);
+const cell = v => isIri(v) ? `<a class="iri" data-iri="${esc(v)}">${esc(v.replace('https://example.org/retail-mesh/', ''))}</a>` : esc(v);
+async function api(path, opts) {
+  const r = await fetch(path, opts); const t = await r.text();
+  let body; try { body = JSON.parse(t); } catch { body = t; }
+  if (!r.ok) throw new Error(body.error || t);
+  return body;
+}
+function table(columns, rows, numeric = []) {
+  if (!rows.length) return '<p class="muted">No results.</p>';
+  return `<table><thead><tr>${columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${
+    rows.map(r => `<tr>${columns.map(c => `<td class="${typeof r[c] === 'number' ? 'num' : ''}">${cell(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function render(target, res) {
+  if (res.form === 'ask') {
+    const ok = res.expected == null || res.expected === res.boolean;
+    target.innerHTML = `<p class="stat ${ok ? 'ok' : 'bad'}">${res.boolean}</p>${res.expected != null ? `<p class="muted">Expected: ${res.expected}</p>` : ''}`;
+  } else if (res.form === 'construct') {
+    target.innerHTML = `<p class="muted">${res.triples} triples</p>` + table(['subject', 'predicate', 'object'], res.rows) +
+      `<details style="margin-top:12px"><summary class="muted">Turtle</summary><pre>${esc(res.turtle)}</pre></details>`;
+  } else {
+    target.innerHTML = `<p class="muted">${res.rows.length} rows</p>` + table(res.columns, res.rows);
+  }
+}
+const showError = (target, e) => target.innerHTML = `<p class="bad">${esc(e.message)}</p>`;
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => select(b.dataset.tab));
+function select(tab) {
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== tab);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-iri]'); if (!a) return;
+  e.preventDefault(); $('#iri').value = a.dataset.iri; select('resource'); describe();
+});
+
+async function overview() {
+  const [stats, reasoning, integrity] = await Promise.all([api('/api/stats'), api('/api/reasoning'), api('/api/integrity')]);
+  const labels = {ontology: 'Ontology (TBox)', asserted: 'Asserted facts (from CSV)', inferred: 'Inferred facts (reasoning)'};
+  $('#graphs').innerHTML = Object.entries(stats.graphs).map(([g, n]) =>
+    `<div class="card"><div class="muted">${esc(labels[g] || g)}</div><div class="stat">${n.toLocaleString()}</div><div class="muted">triples · named graph <code>${esc(g)}</code></div></div>`).join('');
+  $('#reasoning').innerHTML = table(['fact', 'asserted', 'inferred'], reasoning);
+  $('#integrity').innerHTML = integrity.map(c =>
+    `<p><span class="${c.passed ? 'ok' : 'bad'}">${c.passed ? 'PASS' : 'FAIL'}</span> ${esc(c.title.replace('Integrity - ', ''))} <span class="muted">(ASK = ${c.actual})</span></p>`).join('');
+  const max = Math.max(...Object.values(stats.classes));
+  $('#classes').innerHTML = `<table><tbody>${Object.entries(stats.classes).map(([c, n]) =>
+    `<tr><td>${esc(c)}</td><td class="num">${n}</td><td style="width:50%"><div class="bar" style="width:${(100 * n / max).toFixed(1)}%"></div></td></tr>`).join('')}</tbody></table>`;
+}
+
+let catalogue = [];
+async function queries() {
+  catalogue = await api('/api/queries');
+  $('#qname').innerHTML = catalogue.map(q => `<option value="${esc(q.name)}">${esc(q.title)} (${q.form.toUpperCase()})</option>`).join('');
+  $('#qname').onchange = pick; pick();
+}
+function pick() {
+  const q = catalogue.find(x => x.name === $('#qname').value);
+  $('#qdesc').textContent = q.description; $('#qtext').textContent = q.sparql;
+  const examples = {vin: 'SYN00000000000006', provider: 'Harbourview Auto Sales Ltd.', iri: 'https://example.org/retail-mesh/id/vehicle/6'};
+  $('#qparams').innerHTML = q.params.map(p => `<label for="p-${esc(p.name)}">${esc(p.name)}${p.required ? ' *' : ''} <span class="muted">${esc(p.help)}</span></label>
+    <input id="p-${esc(p.name)}" data-param="${esc(p.name)}" value="${esc(p.required ? examples[p.name] || '' : '')}">`).join('');
+  $('#qresult').innerHTML = '';
+}
+$('#qrun').onclick = async () => {
+  const params = new URLSearchParams();
+  document.querySelectorAll('[data-param]').forEach(i => i.value && params.set(i.dataset.param, i.value));
+  try { render($('#qresult'), await api(`/api/query/${encodeURIComponent($('#qname').value)}?${params}`)); }
+  catch (e) { showError($('#qresult'), e); }
+};
+$('#srun').onclick = async () => {
+  const out = $('#sresult');
+  try {
+    const r = await fetch('/sparql', {method: 'POST', headers: {'Content-Type': 'application/sparql-query', 'Accept': 'application/sparql-results+json, text/turtle'}, body: $('#sq').value});
+    const type = r.headers.get('Content-Type') || ''; const text = await r.text();
+    if (!r.ok) throw new Error(JSON.parse(text).error);
+    if (type.startsWith('text/turtle')) { out.innerHTML = `<pre>${esc(text)}</pre>`; return; }
+    const body = JSON.parse(text);
+    if ('boolean' in body) { render(out, {form: 'ask', boolean: body.boolean}); return; }
+    const cols = body.head.vars, rows = body.results.bindings.map(b => Object.fromEntries(cols.map(c => [c, b[c]?.value])));
+    render(out, {form: 'select', columns: cols, rows});
+  } catch (e) { showError(out, e); }
+};
+async function describe() {
+  try { render($('#rresult'), await api('/api/resource?iri=' + encodeURIComponent($('#iri').value.trim()))); }
+  catch (e) { showError($('#rresult'), e); }
+}
+$('#rrun').onclick = describe;
+overview().catch(e => showError($('#graphs'), e));
+queries().catch(e => showError($('#qresult'), e));
+</script>
+</body>
+</html>
