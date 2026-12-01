@@ -1,0 +1,760 @@
+{
+  "statistics": {
+    "graphs": {
+      "asserted": 4341,
+      "inferred": 1211,
+      "ontology": 829
+    },
+    "classes": {
+      "ActivityCitation": 27,
+      "Authorization": 21,
+      "Award": 9,
+      "AwardComponent": 14,
+      "Capability": 5,
+      "CapabilityAuthorization": 14,
+      "CustomerAccount": 31,
+      "CustomerIdentityLink": 33,
+      "Evaluation": 12,
+      "EventAward": 3,
+      "EventEvaluation": 5,
+      "EvidenceCitation": 87,
+      "IdentityCitation": 15,
+      "IncentiveProgram": 2,
+      "IncentiveRule": 4,
+      "MeasurementCitation": 45,
+      "MeasurementContribution": 70,
+      "MetricDefinitionVersion": 10,
+      "Organization": 9,
+      "Outlet": 10,
+      "ParentCompany": 2,
+      "PerformanceMeasurement": 105,
+      "PeriodAward": 6,
+      "PeriodEvaluation": 7,
+      "ProgramEnrollment": 7,
+      "Provider": 7,
+      "ProviderAuthorization": 7,
+      "QualifiedEvaluation": 9,
+      "Rental": 11,
+      "ReplacementRental": 10,
+      "RuleMetricBinding": 32,
+      "RuleVersion": 8,
+      "Sale": 10,
+      "Service": 14,
+      "Vehicle": 21,
+      "VehicleActivity": 35,
+      "VehicleModel": 14
+    }
+  },
+  "reasoning_effect": [
+    {
+      "fact": "Provider performing each activity",
+      "property": "rm:performedBy",
+      "asserted": 0,
+      "inferred": 35
+    },
+    {
+      "fact": "Provider partner of parent company",
+      "property": "rm:partnerOf",
+      "asserted": 0,
+      "inferred": 7
+    },
+    {
+      "fact": "Outlet offers capability",
+      "property": "rm:offersCapability",
+      "asserted": 0,
+      "inferred": 14
+    },
+    {
+      "fact": "Same customer across providers",
+      "property": "rm:sameCustomerAs",
+      "asserted": 0,
+      "inferred": 66
+    },
+    {
+      "fact": "Event award beneficiary",
+      "property": "rm:beneficiary",
+      "asserted": 6,
+      "inferred": 3
+    },
+    {
+      "fact": "Evaluation used evidence (prov:used)",
+      "property": "<http://www.w3.org/ns/prov#used>",
+      "asserted": 0,
+      "inferred": 134
+    },
+    {
+      "fact": "Rental classified as ReplacementRental (defined class)",
+      "property": "rdf:type rm:ReplacementRental",
+      "asserted": 0,
+      "inferred": 10
+    }
+  ],
+  "integrity_checks": [
+    {
+      "name": "integrity-activity-outside-network",
+      "title": "Integrity - activity outside authorized capability",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "integrity-award-without-qualified-evaluation",
+      "title": "Integrity - award without qualified evaluation",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "integrity-unverified-identity-merge",
+      "title": "Integrity - unverified identity merge",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "provider_network": [
+    {
+      "company": "Cascadia Mobility Network Ltd.",
+      "provider": "Harbourview Auto Sales Ltd.",
+      "outlet": "Harbourview Saanich Delivery Centre",
+      "capabilities": "VehicleSale"
+    },
+    {
+      "company": "Cascadia Mobility Network Ltd.",
+      "provider": "Harbourview Auto Sales Ltd.",
+      "outlet": "Harbourview Victoria Sales",
+      "capabilities": "VehicleSale"
+    },
+    {
+      "company": "Cascadia Mobility Network Ltd.",
+      "provider": "Island Fleet Rentals Ltd.",
+      "outlet": "Island Fleet Nanaimo Dockside",
+      "capabilities": "VehicleRental"
+    },
+    {
+      "company": "Cascadia Mobility Network Ltd.",
+      "provider": "Island Fleet Rentals Ltd.",
+      "outlet": "Island Fleet Victoria Airport",
+      "capabilities": "VehicleRental"
+    },
+    {
+      "company": "Cascadia Mobility Network Ltd.",
+      "provider": "Pacific Service & Repair Ltd.",
+      "outlet": "Pacific Service Burnside Centre",
+      "capabilities": "VehicleService, WarrantyRepair"
+    },
+    {
+      "company": "Cascadia Mobility Network Ltd.",
+      "provider": "Pacific Service & Repair Ltd.",
+      "outlet": "Pacific Service Langford Express",
+      "capabilities": "VehicleService, WarrantyRepair"
+    },
+    {
+      "company": "Pacific Fleet & Retail Alliance Ltd.",
+      "provider": "EV Specialists Victoria Ltd.",
+      "outlet": "EV Specialists Victoria Diagnostics",
+      "capabilities": "VehicleService, EVDiagnostics"
+    },
+    {
+      "company": "Pacific Fleet & Retail Alliance Ltd.",
+      "provider": "North Island Auto Care Ltd.",
+      "outlet": "North Island Nanaimo Auto Care",
+      "capabilities": "VehicleService, WarrantyRepair"
+    },
+    {
+      "company": "Pacific Fleet & Retail Alliance Ltd.",
+      "provider": "Victoria City Mobility Rentals Ltd.",
+      "outlet": "Victoria City Mobility Surrey Branch",
+      "capabilities": "VehicleRental"
+    },
+    {
+      "company": "Pacific Fleet & Retail Alliance Ltd.",
+      "provider": "Westshore Motor Group Ltd.",
+      "outlet": "Westshore Nanaimo Motors",
+      "capabilities": "VehicleSale"
+    }
+  ],
+  "vehicle_history_SYN00000000000006": [
+    {
+      "startedAt": "2026-07-08T17:00:00Z",
+      "kind": "Sale",
+      "reference": "WSM-SALE-2026-006",
+      "status": "Completed",
+      "provider": "Westshore Motor Group Ltd.",
+      "outlet": "Westshore Nanaimo Motors",
+      "customer": "Daniel Ross"
+    },
+    {
+      "startedAt": "2026-07-28T16:00:00Z",
+      "kind": "Service",
+      "reference": "NIC-SVC-2026-006",
+      "status": "Completed",
+      "provider": "North Island Auto Care Ltd.",
+      "outlet": "North Island Nanaimo Auto Care",
+      "customer": "Daniel Ross"
+    },
+    {
+      "startedAt": "2026-10-26T16:00:00Z",
+      "kind": "Service",
+      "reference": "PSR-SVC-2026-014",
+      "status": "Completed",
+      "provider": "Pacific Service & Repair Ltd.",
+      "outlet": "Pacific Service Langford Express",
+      "customer": "Daniel Ross"
+    }
+  ],
+  "cross_provider_customers": [
+    {
+      "customer": "Cedar Logistics Ltd.",
+      "providerA": "Harbourview Auto Sales Ltd.",
+      "accountA": "P01-C001-CRM",
+      "providerB": "Island Fleet Rentals Ltd.",
+      "accountB": "P03-C001-CRM"
+    },
+    {
+      "customer": "Cedar Logistics Ltd.",
+      "providerA": "Harbourview Auto Sales Ltd.",
+      "accountA": "P01-C001-CRM",
+      "providerB": "Pacific Service & Repair Ltd.",
+      "accountB": "P05-C001-CRM"
+    },
+    {
+      "customer": "Cedar Logistics Ltd.",
+      "providerA": "Pacific Service & Repair Ltd.",
+      "accountA": "P05-C001-CRM",
+      "providerB": "Island Fleet Rentals Ltd.",
+      "accountB": "P03-C001-CRM"
+    },
+    {
+      "customer": "Daniel Ross",
+      "providerA": "North Island Auto Care Ltd.",
+      "accountA": "P06-C006-CRM",
+      "providerB": "Pacific Service & Repair Ltd.",
+      "accountB": "P05-C006-CRM"
+    },
+    {
+      "customer": "Daniel Ross",
+      "providerA": "North Island Auto Care Ltd.",
+      "accountA": "P06-C006-CRM",
+      "providerB": "Victoria City Mobility Rentals Ltd.",
+      "accountB": "P04-C006-CRM"
+    },
+    {
+      "customer": "Daniel Ross",
+      "providerA": "North Island Auto Care Ltd.",
+      "accountA": "P06-C006-CRM",
+      "providerB": "Westshore Motor Group Ltd.",
+      "accountB": "P02-C006-CRM"
+    },
+    {
+      "customer": "Daniel Ross",
+      "providerA": "Pacific Service & Repair Ltd.",
+      "accountA": "P05-C006-CRM",
+      "providerB": "Victoria City Mobility Rentals Ltd.",
+      "accountB": "P04-C006-CRM"
+    },
+    {
+      "customer": "Daniel Ross",
+      "providerA": "Pacific Service & Repair Ltd.",
+      "accountA": "P05-C006-CRM",
+      "providerB": "Westshore Motor Group Ltd.",
+      "accountB": "P02-C006-CRM"
+    },
+    {
+      "customer": "Daniel Ross",
+      "providerA": "Victoria City Mobility Rentals Ltd.",
+      "accountA": "P04-C006-CRM",
+      "providerB": "Westshore Motor Group Ltd.",
+      "accountB": "P02-C006-CRM"
+    },
+    {
+      "customer": "Ethan Wallace",
+      "providerA": "Island Fleet Rentals Ltd.",
+      "accountA": "P03-C009-CRM",
+      "providerB": "Harbourview Auto Sales Ltd.",
+      "accountB": "P01-C009-CRM"
+    },
+    {
+      "customer": "Ethan Wallace",
+      "providerA": "Pacific Service & Repair Ltd.",
+      "accountA": "P05-C009-CRM",
+      "providerB": "Harbourview Auto Sales Ltd.",
+      "accountB": "P01-C009-CRM"
+    },
+    {
+      "customer": "Ethan Wallace",
+      "providerA": "Pacific Service & Repair Ltd.",
+      "accountA": "P05-C009-CRM",
+      "providerB": "Island Fleet Rentals Ltd.",
+      "accountB": "P03-C009-CRM"
+    },
+    {
+      "customer": "Harbour Construction Services Ltd.",
+      "providerA": "North Island Auto Care Ltd.",
+      "accountA": "P06-C008-CRM",
+      "providerB": "Victoria City Mobility Rentals Ltd.",
+      "accountB": "P04-C008-CRM"
+    },
+    {
+      "customer": "Harbour Construction Services Ltd.",
+      "providerA": "North Island Auto Care Ltd.",
+      "accountA": "P06-C008-CRM",
+      "providerB": "Westshore Motor Group Ltd.",
+      "accountB": "P02-C008-CRM"
+    },
+    {
+      "customer": "Harbour Construction Services Ltd.",
+      "providerA": "Victoria City Mobility Rentals Ltd.",
+      "accountA": "P04-C008-CRM",
+      "providerB": "Westshore Motor Group Ltd.",
+      "accountB": "P02-C008-CRM"
+    },
+    {
+      "customer": "Isabella Foster",
+      "providerA": "EV Specialists Victoria Ltd.",
+      "accountA": "P07-C010-CRM",
+      "providerB": "Victoria City Mobility Rentals Ltd.",
+      "accountB": "P04-C010-CRM"
+    },
+    {
+      "customer": "Isabella Foster",
+      "providerA": "Westshore Motor Group Ltd.",
+      "accountA": "P02-C010-CRM",
+      "providerB": "EV Specialists Victoria Ltd.",
+      "accountB": "P07-C010-CRM"
+    },
+    {
+      "customer": "Isabella Foster",
+      "providerA": "Westshore Motor Group Ltd.",
+      "accountA": "P02-C010-CRM",
+      "providerB": "Victoria City Mobility Rentals Ltd.",
+      "accountB": "P04-C010-CRM"
+    },
+    {
+      "customer": "Liam Brooks",
+      "providerA": "Island Fleet Rentals Ltd.",
+      "accountA": "P03-C004-CRM",
+      "providerB": "Westshore Motor Group Ltd.",
+      "accountB": "P02-C004-CRM"
+    },
+    {
+      "customer": "Liam Brooks",
+      "providerA": "Pacific Service & Repair Ltd.",
+      "accountA": "P05-C004-CRM",
+      "providerB": "Island Fleet Rentals Ltd.",
+      "accountB": "P03-C004-CRM"
+    },
+    {
+      "customer": "Liam Brooks",
+      "providerA": "Pacific Service & Repair Ltd.",
+      "accountA": "P05-C004-CRM",
+      "providerB": "Westshore Motor Group Ltd.",
+      "accountB": "P02-C004-CRM"
+    },
+    {
+      "customer": "Maya Chen",
+      "providerA": "EV Specialists Victoria Ltd.",
+      "accountA": "P07-C003-CRM",
+      "providerB": "Harbourview Auto Sales Ltd.",
+      "accountB": "P01-C003-CRM"
+    },
+    {
+      "customer": "Maya Chen",
+      "providerA": "EV Specialists Victoria Ltd.",
+      "accountA": "P07-C003-CRM",
+      "providerB": "Island Fleet Rentals Ltd.",
+      "accountB": "P03-C003-CRM"
+    },
+    {
+      "customer": "Maya Chen",
+      "providerA": "Island Fleet Rentals Ltd.",
+      "accountA": "P03-C003-CRM",
+      "providerB": "Harbourview Auto Sales Ltd.",
+      "accountB": "P01-C003-CRM"
+    },
+    {
+      "customer": "North Coast Surveying Ltd.",
+      "providerA": "North Island Auto Care Ltd.",
+      "accountA": "P06-C002-CRM",
+      "providerB": "Victoria City Mobility Rentals Ltd.",
+      "accountB": "P04-C002-CRM"
+    },
+    {
+      "customer": "North Coast Surveying Ltd.",
+      "providerA": "North Island Auto Care Ltd.",
+      "accountA": "P06-C002-CRM",
+      "providerB": "Westshore Motor Group Ltd.",
+      "accountB": "P02-C002-CRM"
+    },
+    {
+      "customer": "North Coast Surveying Ltd.",
+      "providerA": "Westshore Motor Group Ltd.",
+      "accountA": "P02-C002-CRM",
+      "providerB": "Victoria City Mobility Rentals Ltd.",
+      "accountB": "P04-C002-CRM"
+    },
+    {
+      "customer": "Priya Nair",
+      "providerA": "North Island Auto Care Ltd.",
+      "accountA": "P06-C005-CRM",
+      "providerB": "Harbourview Auto Sales Ltd.",
+      "accountB": "P01-C005-CRM"
+    },
+    {
+      "customer": "Priya Nair",
+      "providerA": "North Island Auto Care Ltd.",
+      "accountA": "P06-C005-CRM",
+      "providerB": "Victoria City Mobility Rentals Ltd.",
+      "accountB": "P04-C005-CRM"
+    },
+    {
+      "customer": "Priya Nair",
+      "providerA": "Victoria City Mobility Rentals Ltd.",
+      "accountA": "P04-C005-CRM",
+      "providerB": "Harbourview Auto Sales Ltd.",
+      "accountB": "P01-C005-CRM"
+    },
+    {
+      "customer": "Sofia Martinez",
+      "providerA": "Island Fleet Rentals Ltd.",
+      "accountA": "P03-C007-CRM",
+      "providerB": "Harbourview Auto Sales Ltd.",
+      "accountB": "P01-C007-CRM"
+    },
+    {
+      "customer": "Sofia Martinez",
+      "providerA": "Pacific Service & Repair Ltd.",
+      "accountA": "P05-C007-CRM",
+      "providerB": "Harbourview Auto Sales Ltd.",
+      "accountB": "P01-C007-CRM"
+    },
+    {
+      "customer": "Sofia Martinez",
+      "providerA": "Pacific Service & Repair Ltd.",
+      "accountA": "P05-C007-CRM",
+      "providerB": "Island Fleet Rentals Ltd.",
+      "accountB": "P03-C007-CRM"
+    }
+  ],
+  "replacement_journeys": [
+    {
+      "rental": "IFR-REN-2026-001",
+      "rentalProvider": "Island Fleet Rentals Ltd.",
+      "replacementVin": "SYN00000000000011",
+      "service": "PSR-SVC-2026-001",
+      "serviceProvider": "Pacific Service & Repair Ltd.",
+      "servicedVin": "SYN00000000000001",
+      "sameCustomer": true
+    },
+    {
+      "rental": "IFR-REN-2026-003",
+      "rentalProvider": "Island Fleet Rentals Ltd.",
+      "replacementVin": "SYN00000000000013",
+      "service": "EVS-SVC-2026-003",
+      "serviceProvider": "EV Specialists Victoria Ltd.",
+      "servicedVin": "SYN00000000000003",
+      "sameCustomer": true
+    },
+    {
+      "rental": "IFR-REN-2026-004",
+      "rentalProvider": "Island Fleet Rentals Ltd.",
+      "replacementVin": "SYN00000000000014",
+      "service": "PSR-SVC-2026-004",
+      "serviceProvider": "Pacific Service & Repair Ltd.",
+      "servicedVin": "SYN00000000000004",
+      "sameCustomer": true
+    },
+    {
+      "rental": "IFR-REN-2026-007",
+      "rentalProvider": "Island Fleet Rentals Ltd.",
+      "replacementVin": "SYN00000000000017",
+      "service": "PSR-SVC-2026-007",
+      "serviceProvider": "Pacific Service & Repair Ltd.",
+      "servicedVin": "SYN00000000000007",
+      "sameCustomer": true
+    },
+    {
+      "rental": "IFR-REN-2026-009",
+      "rentalProvider": "Island Fleet Rentals Ltd.",
+      "replacementVin": "SYN00000000000019",
+      "service": "PSR-SVC-2026-009",
+      "serviceProvider": "Pacific Service & Repair Ltd.",
+      "servicedVin": "SYN00000000000009",
+      "sameCustomer": true
+    },
+    {
+      "rental": "VCR-REN-2026-002",
+      "rentalProvider": "Victoria City Mobility Rentals Ltd.",
+      "replacementVin": "SYN00000000000012",
+      "service": "NIC-SVC-2026-002",
+      "serviceProvider": "North Island Auto Care Ltd.",
+      "servicedVin": "SYN00000000000002",
+      "sameCustomer": true
+    },
+    {
+      "rental": "VCR-REN-2026-005",
+      "rentalProvider": "Victoria City Mobility Rentals Ltd.",
+      "replacementVin": "SYN00000000000015",
+      "service": "NIC-SVC-2026-005",
+      "serviceProvider": "North Island Auto Care Ltd.",
+      "servicedVin": "SYN00000000000005",
+      "sameCustomer": true
+    },
+    {
+      "rental": "VCR-REN-2026-006",
+      "rentalProvider": "Victoria City Mobility Rentals Ltd.",
+      "replacementVin": "SYN00000000000016",
+      "service": "NIC-SVC-2026-006",
+      "serviceProvider": "North Island Auto Care Ltd.",
+      "servicedVin": "SYN00000000000006",
+      "sameCustomer": true
+    },
+    {
+      "rental": "VCR-REN-2026-008",
+      "rentalProvider": "Victoria City Mobility Rentals Ltd.",
+      "replacementVin": "SYN00000000000018",
+      "service": "NIC-SVC-2026-008",
+      "serviceProvider": "North Island Auto Care Ltd.",
+      "servicedVin": "SYN00000000000008",
+      "sameCustomer": true
+    },
+    {
+      "rental": "VCR-REN-2026-010",
+      "rentalProvider": "Victoria City Mobility Rentals Ltd.",
+      "replacementVin": "SYN00000000000020",
+      "service": "EVS-SVC-2026-010",
+      "serviceProvider": "EV Specialists Victoria Ltd.",
+      "servicedVin": "SYN00000000000010",
+      "sameCustomer": true
+    }
+  ],
+  "award_explanations": [
+    {
+      "award": "https://example.org/retail-mesh/id/event-award/1",
+      "kind": "Event",
+      "beneficiary": "Westshore Motor Group Ltd.",
+      "rule": "Connected Journey Event Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/6",
+      "evaluation": "https://example.org/retail-mesh/id/event-evaluation/1",
+      "result": "Qualified",
+      "rewardType": "Cash",
+      "value": 175,
+      "unit": "CAD"
+    },
+    {
+      "award": "https://example.org/retail-mesh/id/event-award/1",
+      "kind": "Event",
+      "beneficiary": "Westshore Motor Group Ltd.",
+      "rule": "Connected Journey Event Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/6",
+      "evaluation": "https://example.org/retail-mesh/id/event-evaluation/1",
+      "result": "Qualified",
+      "rewardType": "Points",
+      "value": 300,
+      "unit": "POINT"
+    },
+    {
+      "award": "https://example.org/retail-mesh/id/event-award/2",
+      "kind": "Event",
+      "beneficiary": "Harbourview Auto Sales Ltd.",
+      "rule": "Connected Journey Event Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/2",
+      "evaluation": "https://example.org/retail-mesh/id/event-evaluation/2",
+      "result": "Qualified",
+      "rewardType": "Cash",
+      "value": 150,
+      "unit": "CAD"
+    },
+    {
+      "award": "https://example.org/retail-mesh/id/event-award/2",
+      "kind": "Event",
+      "beneficiary": "Harbourview Auto Sales Ltd.",
+      "rule": "Connected Journey Event Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/2",
+      "evaluation": "https://example.org/retail-mesh/id/event-evaluation/2",
+      "result": "Qualified",
+      "rewardType": "Points",
+      "value": 300,
+      "unit": "POINT"
+    },
+    {
+      "award": "https://example.org/retail-mesh/id/event-award/3",
+      "kind": "Event",
+      "beneficiary": "Westshore Motor Group Ltd.",
+      "rule": "Connected Journey Event Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/6",
+      "evaluation": "https://example.org/retail-mesh/id/event-evaluation/3",
+      "result": "Qualified",
+      "rewardType": "Cash",
+      "value": 175,
+      "unit": "CAD"
+    },
+    {
+      "award": "https://example.org/retail-mesh/id/event-award/3",
+      "kind": "Event",
+      "beneficiary": "Westshore Motor Group Ltd.",
+      "rule": "Connected Journey Event Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/6",
+      "evaluation": "https://example.org/retail-mesh/id/event-evaluation/3",
+      "result": "Qualified",
+      "rewardType": "Points",
+      "value": 300,
+      "unit": "POINT"
+    },
+    {
+      "award": "https://example.org/retail-mesh/id/period-award/1",
+      "kind": "Period",
+      "beneficiary": "Harbourview Auto Sales Ltd.",
+      "rule": "Quarterly Provider Performance Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/4",
+      "evaluation": "https://example.org/retail-mesh/id/period-evaluation/1",
+      "result": "Qualified",
+      "rewardType": "Cash",
+      "value": 250,
+      "unit": "CAD"
+    },
+    {
+      "award": "https://example.org/retail-mesh/id/period-award/1",
+      "kind": "Period",
+      "beneficiary": "Harbourview Auto Sales Ltd.",
+      "rule": "Quarterly Provider Performance Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/4",
+      "evaluation": "https://example.org/retail-mesh/id/period-evaluation/1",
+      "result": "Qualified",
+      "rewardType": "Points",
+      "value": 500,
+      "unit": "POINT"
+    },
+    {
+      "award": "https://example.org/retail-mesh/id/period-award/2",
+      "kind": "Period",
+      "beneficiary": "Westshore Motor Group Ltd.",
+      "rule": "Quarterly Provider Performance Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/8",
+      "evaluation": "https://example.org/retail-mesh/id/period-evaluation/2",
+      "result": "Qualified",
+      "rewardType": "Cash",
+      "value": 250,
+      "unit": "CAD"
+    },
+    {
+      "award": "https://example.org/retail-mesh/id/period-award/2",
+      "kind": "Period",
+      "beneficiary": "Westshore Motor Group Ltd.",
+      "rule": "Quarterly Provider Performance Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/8",
+      "evaluation": "https://example.org/retail-mesh/id/period-evaluation/2",
+      "result": "Qualified",
+      "rewardType": "Points",
+      "value": 500,
+      "unit": "POINT"
+    },
+    {
+      "award": "https://example.org/retail-mesh/id/period-award/3",
+      "kind": "Period",
+      "beneficiary": "Island Fleet Rentals Ltd.",
+      "rule": "Quarterly Provider Performance Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/4",
+      "evaluation": "https://example.org/retail-mesh/id/period-evaluation/3",
+      "result": "Qualified",
+      "rewardType": "Points",
+      "value": 500,
+      "unit": "POINT"
+    },
+    {
+      "award": "https://example.org/retail-mesh/id/period-award/4",
+      "kind": "Period",
+      "beneficiary": "Pacific Service & Repair Ltd.",
+      "rule": "Quarterly Provider Performance Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/4",
+      "evaluation": "https://example.org/retail-mesh/id/period-evaluation/5",
+      "result": "Qualified",
+      "rewardType": "Points",
+      "value": 500,
+      "unit": "POINT"
+    },
+    {
+      "award": "https://example.org/retail-mesh/id/period-award/5",
+      "kind": "Period",
+      "beneficiary": "North Island Auto Care Ltd.",
+      "rule": "Quarterly Provider Performance Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/8",
+      "evaluation": "https://example.org/retail-mesh/id/period-evaluation/6",
+      "result": "Qualified",
+      "rewardType": "Points",
+      "value": 500,
+      "unit": "POINT"
+    },
+    {
+      "award": "https://example.org/retail-mesh/id/period-award/6",
+      "kind": "Period",
+      "beneficiary": "Victoria City Mobility Rentals Ltd.",
+      "rule": "Quarterly Provider Performance Review",
+      "ruleVersion": "https://example.org/retail-mesh/id/rule-version/8",
+      "evaluation": "https://example.org/retail-mesh/id/period-evaluation/4",
+      "result": "Qualified",
+      "rewardType": "Points",
+      "value": 500,
+      "unit": "POINT"
+    }
+  ],
+  "provider_performance": [
+    {
+      "provider": "Island Fleet Rentals Ltd.",
+      "activities": 6,
+      "sales": 0,
+      "rentals": 6,
+      "services": 0,
+      "salesRevenueCAD": 0
+    },
+    {
+      "provider": "Pacific Service & Repair Ltd.",
+      "activities": 6,
+      "sales": 0,
+      "rentals": 0,
+      "services": 6,
+      "salesRevenueCAD": 0
+    },
+    {
+      "provider": "Harbourview Auto Sales Ltd.",
+      "activities": 5,
+      "sales": 5,
+      "rentals": 0,
+      "services": 0,
+      "salesRevenueCAD": 265100
+    },
+    {
+      "provider": "North Island Auto Care Ltd.",
+      "activities": 5,
+      "sales": 0,
+      "rentals": 0,
+      "services": 5,
+      "salesRevenueCAD": 0
+    },
+    {
+      "provider": "Victoria City Mobility Rentals Ltd.",
+      "activities": 5,
+      "sales": 0,
+      "rentals": 5,
+      "services": 0,
+      "salesRevenueCAD": 0
+    },
+    {
+      "provider": "Westshore Motor Group Ltd.",
+      "activities": 5,
+      "sales": 5,
+      "rentals": 0,
+      "services": 0,
+      "salesRevenueCAD": 234850
+    },
+    {
+      "provider": "EV Specialists Victoria Ltd.",
+      "activities": 3,
+      "sales": 0,
+      "rentals": 0,
+      "services": 3,
+      "salesRevenueCAD": 0
+    }
+  ],
+  "provider_subgraph_triples_Harbourview": 56
+}
