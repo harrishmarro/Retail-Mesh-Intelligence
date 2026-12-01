@@ -1,4 +1,5 @@
-# Optional RDF export, SHACL validation and graph-query explanations.
+# Semantic web layer: RDF/SPARQL, OWL 2 RL reasoning, SHACL validation, JSON Schema.
 rdflib==7.6.0
+owlrl==7.6.2
 pyshacl==0.40.2
 jsonschema==4.26.0

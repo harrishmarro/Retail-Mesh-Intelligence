@@ -1,0 +1,182 @@
+{
+  "$comment": "Declarative mapping from the reviewed CSV dataset (data/preprocessed/RetailMesh_Reviewed_CSV_Data.zip) to the Retail-Mesh knowledge graph. Consumed by src/biz/semantic/builder.py. Subjects and link targets are IRI templates relative to 'base'. Column values are 'property:datatype'. A link with 'via' resolves a foreign key through another table (e.g. Service.Id -> its VehicleActivity). A link with 'inverse' asserts <target> <property> <subject>. Subtype tables (Sale, Rental, Service) are merged onto their VehicleActivity node.",
+  "version": "1.0.0",
+  "base": "https://example.org/retail-mesh/id/",
+  "vocab": "https://example.org/retail-mesh/vocab#",
+  "omitted": {
+    "CustomerAccount.Email": "Personal contact data is not published in the knowledge graph.",
+    "CustomerAccount.PhoneNo": "Personal contact data is not published in the knowledge graph.",
+    "VehicleActivity.SaleId": "Redundant back-reference: the Sale row is merged onto the activity node.",
+    "VehicleActivity.RentalId": "Redundant back-reference: the Rental row is merged onto the activity node.",
+    "VehicleActivity.ServiceId": "Redundant back-reference: the Service row is merged onto the activity node.",
+    "EventAward.FirstComponentId": "Redundant: every component is linked with rm:hasComponent.",
+    "PeriodAward.FirstComponentId": "Redundant: every component is linked with rm:hasComponent.",
+    "JourneyOverview": "Derived report, not source data. It is reproduced by the SPARQL query queries/journey-overview.rq."
+  },
+  "tables": {
+    "ParentCompany": {
+      "subject": "company/{Id}", "class": ["ParentCompany"], "label": "{LegalName}",
+      "columns": {"RegistrationJurisdiction": "registrationJurisdiction:string", "BusinessRegistrationNumber": "businessRegistrationNumber:string", "LegalName": "legalName:string"}
+    },
+    "Provider": {
+      "subject": "provider/{Id}", "class": ["Provider"], "label": "{LegalName}",
+      "columns": {"RegistrationJurisdiction": "registrationJurisdiction:string", "BusinessRegistrationNumber": "businessRegistrationNumber:string", "LegalName": "legalName:string"}
+    },
+    "Outlet": {
+      "subject": "outlet/{Id}", "class": ["Outlet"], "label": "{OutletName}",
+      "columns": {"ExistingOutletReference": "outletReference:string", "OutletName": "outletName:string", "Address": "address:string"},
+      "links": {"ProviderId": {"p": "operatedBy", "to": "provider/{}"}}
+    },
+    "Capability": {
+      "subject": "capability/{Id}", "class": ["Capability"], "label": "{ExistingCapabilityDesignation}",
+      "columns": {"ExistingCapabilityDesignation": "capabilityDesignation:string", "Description": "description:string"}
+    },
+    "ProviderAuthorization": {
+      "subject": "provider-authorization/{Id}", "class": ["ProviderAuthorization"],
+      "columns": {"ValidFrom": "validFrom:date", "ValidTo": "validTo:date", "AuthorizationStatus": "authorizationStatus:string"},
+      "links": {"ParentCompanyId": {"p": "authorizingCompany", "to": "company/{}"}, "ProviderId": {"p": "authorizedProvider", "to": "provider/{}"}}
+    },
+    "CapabilityAuthorization": {
+      "subject": "capability-authorization/{Id}", "class": ["CapabilityAuthorization"],
+      "columns": {"ValidFrom": "validFrom:date", "ValidTo": "validTo:date", "AuthorizationStatus": "authorizationStatus:string"},
+      "links": {"ProviderAuthorizationId": {"p": "underProviderAuthorization", "to": "provider-authorization/{}"}, "OutletId": {"p": "atOutlet", "to": "outlet/{}"}, "CapabilityId": {"p": "grantsCapability", "to": "capability/{}"}}
+    },
+    "CustomerAccount": {
+      "subject": "customer-account/{Id}", "class": ["CustomerAccount"], "label": "{DisplayName}",
+      "columns": {"SourceNamespace": "sourceNamespace:string", "ExistingCustomerReference": "customerReference:string", "DisplayName": "displayName:string"},
+      "links": {"ProviderId": {"p": "accountHeldBy", "to": "provider/{}"}}
+    },
+    "CustomerIdentityLink": {
+      "subject": "identity-link/{Id}", "class": ["CustomerIdentityLink"],
+      "columns": {"VerificationStatus": "verificationStatus:string", "VerificationMethod": "verificationMethod:string", "VerifiedAt": "verifiedAt:dateTime", "RevokedAt": "revokedAt:dateTime", "EvidenceReference": "evidenceReference:string"},
+      "links": {"AccountAId": {"p": "accountA", "to": "customer-account/{}"}, "AccountBId": {"p": "accountB", "to": "customer-account/{}"}}
+    },
+    "VehicleModel": {
+      "subject": "vehicle-model/{Id}", "class": ["VehicleModel"], "label": "{Manufacturer} {ModelName} {ModelYear}",
+      "columns": {"Manufacturer": "manufacturer:string", "CatalogueNamespace": "catalogueNamespace:string", "ManufacturerModelCode": "manufacturerModelCode:string", "ModelYear": "modelYear:integer", "TrimCode": "trimCode:string", "ModelName": "modelName:string"}
+    },
+    "Vehicle": {
+      "subject": "vehicle/{Id}", "class": ["Vehicle"], "label": "{VIN}",
+      "columns": {"VIN": "vin:string", "LifecycleStatus": "lifecycleStatus:string"},
+      "links": {"VehicleModelId": {"p": "vehicleModel", "to": "vehicle-model/{}"}}
+    },
+    "VehicleActivity": {
+      "subject": "activity/{Id}", "class": ["VehicleActivity"], "label": "{OfficialActivityReference}",
+      "columns": {"SourceNamespace": "sourceNamespace:string", "ActivityKind": "activityKind:string", "OfficialActivityReference": "officialActivityReference:string", "ActivityStatus": "activityStatus:string", "StartedAt": "startedAt:dateTime", "EndedAt": "endedAt:dateTime", "RecordedAt": "recordedAt:dateTime"},
+      "links": {"IssuingOutletId": {"p": "issuingOutlet", "to": "outlet/{}"}, "CustomerAccountId": {"p": "forCustomerAccount", "to": "customer-account/{}"}, "VehicleId": {"p": "involvesVehicle", "to": "vehicle/{}"}}
+    },
+    "Sale": {
+      "subject": "activity/{VehicleActivityId}", "class": ["Sale"],
+      "columns": {"SalePrice": "salePrice:decimal", "Currency": "currency:string", "CompletedAt": "completedAt:dateTime"}
+    },
+    "Service": {
+      "subject": "activity/{VehicleActivityId}", "class": ["Service"],
+      "columns": {"ServiceType": "serviceType:string", "Outcome": "outcome:string", "CompletedAt": "completedAt:dateTime"}
+    },
+    "Rental": {
+      "subject": "activity/{VehicleActivityId}", "class": ["Rental"],
+      "columns": {"RentalCharge": "rentalCharge:decimal", "Currency": "currency:string", "ReturnedAt": "returnedAt:dateTime", "ReplacementPurpose": "replacementPurpose:string"},
+      "links": {"ReplacementForServiceId": {"p": "replacementFor", "to": "activity/{VehicleActivityId}", "via": "Service"}}
+    },
+    "IncentiveProgram": {
+      "subject": "program/{Id}", "class": ["IncentiveProgram"], "label": "{ProgramName}",
+      "columns": {"OfficialProgramReference": "programReference:string", "ProgramName": "programName:string", "ActiveFrom": "activeFrom:date", "ActiveTo": "activeTo:date", "EventVersionPolicy": "eventVersionPolicy:string", "PeriodVersionPolicy": "periodVersionPolicy:string"},
+      "links": {"ParentCompanyId": {"p": "offeredBy", "to": "company/{}"}}
+    },
+    "IncentiveRule": {
+      "subject": "rule/{Id}", "class": ["IncentiveRule"], "label": "{RuleName}",
+      "columns": {"OfficialRuleCode": "ruleCode:string", "RuleName": "ruleName:string", "AssessmentBasis": "assessmentBasis:string"},
+      "links": {"IncentiveProgramId": {"p": "partOfProgram", "to": "program/{}"}}
+    },
+    "RuleVersion": {
+      "subject": "rule-version/{Id}", "class": ["RuleVersion"],
+      "columns": {"EffectiveFrom": "effectiveFrom:date", "EffectiveTo": "effectiveTo:date", "ConditionExpression": "conditionExpression:string", "RewardSpecification": "rewardSpecification:string"},
+      "links": {"IncentiveRuleId": {"p": "versionOf", "to": "rule/{}"}}
+    },
+    "ProgramEnrollment": {
+      "subject": "enrollment/{Id}", "class": ["ProgramEnrollment"],
+      "columns": {"ValidFrom": "validFrom:date", "ValidTo": "validTo:date", "EnrollmentStatus": "enrollmentStatus:string"},
+      "links": {"IncentiveProgramId": {"p": "enrolledProgram", "to": "program/{}"}, "ProviderId": {"p": "enrolledProvider", "to": "provider/{}"}}
+    },
+    "MetricDefinitionVersion": {
+      "subject": "metric/{Id}", "class": ["MetricDefinitionVersion"], "label": "{MetricName}",
+      "columns": {"OfficialMetricCode": "metricCode:string", "EffectiveFrom": "effectiveFrom:date", "EffectiveTo": "effectiveTo:date", "MetricName": "metricName:string", "DefinitionExpression": "definitionExpression:string", "UnitScheme": "unitScheme:string", "UnitCode": "unitCode:string"},
+      "links": {"ParentCompanyId": {"p": "metricOwner", "to": "company/{}"}}
+    },
+    "RuleMetric": {
+      "subject": "rule-metric/{Id}", "class": ["RuleMetricBinding"],
+      "columns": {"MetricRole": "metricRole:string"},
+      "links": {"RuleVersionId": {"p": "hasMetricBinding", "to": "rule-version/{}", "inverse": true}, "MetricDefinitionVersionId": {"p": "boundMetric", "to": "metric/{}"}}
+    },
+    "PerformanceMeasurement": {
+      "subject": "measurement/{Id}", "class": ["PerformanceMeasurement"],
+      "columns": {"PeriodStart": "periodStart:date", "PeriodEnd": "periodEnd:date", "MeasuredValue": "measuredValue:decimal", "CalculatedAt": "calculatedAt:dateTime"},
+      "links": {"ProviderId": {"p": "measuredProvider", "to": "provider/{}"}, "MetricDefinitionVersionId": {"p": "measuresMetric", "to": "metric/{}"}}
+    },
+    "MeasurementContribution": {
+      "subject": "contribution/{Id}", "class": ["MeasurementContribution"],
+      "columns": {"ContributionRole": "contributionRole:string"},
+      "links": {"PerformanceMeasurementId": {"p": "hasContribution", "to": "measurement/{}", "inverse": true}, "VehicleActivityId": {"p": "contributingActivity", "to": "activity/{}"}}
+    },
+    "EventEvaluation": {
+      "subject": "event-evaluation/{Id}", "class": ["EventEvaluation"],
+      "columns": {"Result": "result:string", "Reason": "reason:string", "QualificationDate": "qualificationDate:date", "EvaluatedAt": "evaluatedAt:dateTime", "DecisionEvidenceReference": "decisionEvidenceReference:string"},
+      "links": {"VehicleActivityId": {"p": "evaluatesActivity", "to": "activity/{}"}, "RuleVersionId": {"p": "appliedRuleVersion", "to": "rule-version/{}"}}
+    },
+    "PeriodEvaluation": {
+      "subject": "period-evaluation/{Id}", "class": ["PeriodEvaluation"],
+      "columns": {"PeriodStart": "periodStart:date", "PeriodEnd": "periodEnd:date", "Result": "result:string", "Reason": "reason:string", "QualificationDate": "qualificationDate:date", "EvaluatedAt": "evaluatedAt:dateTime", "DecisionEvidenceReference": "decisionEvidenceReference:string"},
+      "links": {"ProviderId": {"p": "evaluatesProvider", "to": "provider/{}"}, "RuleVersionId": {"p": "appliedRuleVersion", "to": "rule-version/{}"}}
+    },
+    "EventEvaluationActivity": {
+      "subject": "event-evaluation/{EventEvaluationId}/activity-citation/{Id}", "class": ["ActivityCitation"],
+      "columns": {"EvidenceRole": "evidenceRole:string"},
+      "links": {"EventEvaluationId": {"p": "hasEvidenceCitation", "to": "event-evaluation/{}", "inverse": true}, "VehicleActivityId": {"p": "citesActivity", "to": "activity/{}"}}
+    },
+    "EventEvaluationMeasurement": {
+      "subject": "event-evaluation/{EventEvaluationId}/measurement-citation/{Id}", "class": ["MeasurementCitation"],
+      "columns": {"EvidenceRole": "evidenceRole:string"},
+      "links": {"EventEvaluationId": {"p": "hasEvidenceCitation", "to": "event-evaluation/{}", "inverse": true}, "PerformanceMeasurementId": {"p": "citesMeasurement", "to": "measurement/{}"}}
+    },
+    "EventEvaluationIdentity": {
+      "subject": "event-evaluation/{EventEvaluationId}/identity-citation/{Id}", "class": ["IdentityCitation"],
+      "columns": {"VerificationOutcomeUsed": "verificationOutcomeUsed:string", "VerifiedAtUsed": "verifiedAtUsed:dateTime", "EvidenceReferenceUsed": "evidenceReferenceUsed:string"},
+      "links": {"EventEvaluationId": {"p": "hasEvidenceCitation", "to": "event-evaluation/{}", "inverse": true}, "CustomerIdentityLinkId": {"p": "citesIdentityLink", "to": "identity-link/{}"}}
+    },
+    "PeriodEvaluationActivity": {
+      "subject": "period-evaluation/{PeriodEvaluationId}/activity-citation/{Id}", "class": ["ActivityCitation"],
+      "columns": {"EvidenceRole": "evidenceRole:string"},
+      "links": {"PeriodEvaluationId": {"p": "hasEvidenceCitation", "to": "period-evaluation/{}", "inverse": true}, "VehicleActivityId": {"p": "citesActivity", "to": "activity/{}"}}
+    },
+    "PeriodEvaluationMeasurement": {
+      "subject": "period-evaluation/{PeriodEvaluationId}/measurement-citation/{Id}", "class": ["MeasurementCitation"],
+      "columns": {"EvidenceRole": "evidenceRole:string"},
+      "links": {"PeriodEvaluationId": {"p": "hasEvidenceCitation", "to": "period-evaluation/{}", "inverse": true}, "PerformanceMeasurementId": {"p": "citesMeasurement", "to": "measurement/{}"}}
+    },
+    "PeriodEvaluationIdentity": {
+      "subject": "period-evaluation/{PeriodEvaluationId}/identity-citation/{Id}", "class": ["IdentityCitation"],
+      "columns": {"VerificationOutcomeUsed": "verificationOutcomeUsed:string", "VerifiedAtUsed": "verifiedAtUsed:dateTime", "EvidenceReferenceUsed": "evidenceReferenceUsed:string"},
+      "links": {"PeriodEvaluationId": {"p": "hasEvidenceCitation", "to": "period-evaluation/{}", "inverse": true}, "CustomerIdentityLinkId": {"p": "citesIdentityLink", "to": "identity-link/{}"}}
+    },
+    "EventAward": {
+      "subject": "event-award/{Id}", "class": ["EventAward"],
+      "columns": {"AwardStatus": "awardStatus:string", "IssuedAt": "issuedAt:dateTime"},
+      "links": {"VehicleActivityId": {"p": "awardedForActivity", "to": "activity/{}"}, "IncentiveRuleId": {"p": "underRule", "to": "rule/{}"}, "AcceptedEvaluationId": {"p": "acceptedEvaluation", "to": "event-evaluation/{}"}}
+    },
+    "PeriodAward": {
+      "subject": "period-award/{Id}", "class": ["PeriodAward"],
+      "columns": {"PeriodStart": "periodStart:date", "PeriodEnd": "periodEnd:date", "AwardStatus": "awardStatus:string", "IssuedAt": "issuedAt:dateTime"},
+      "links": {"ProviderId": {"p": "beneficiary", "to": "provider/{}"}, "IncentiveRuleId": {"p": "underRule", "to": "rule/{}"}, "AcceptedEvaluationId": {"p": "acceptedEvaluation", "to": "period-evaluation/{}"}}
+    },
+    "EventAwardComponent": {
+      "subject": "event-award/{EventAwardId}/component/{Id}", "class": ["AwardComponent"],
+      "columns": {"RewardType": "rewardType:string", "UnitScheme": "unitScheme:string", "UnitCode": "unitCode:string", "BenefitValue": "benefitValue:decimal", "Currency": "currency:string", "ValidFrom": "validFrom:date", "ValidTo": "validTo:date"},
+      "links": {"EventAwardId": {"p": "hasComponent", "to": "event-award/{}", "inverse": true}}
+    },
+    "PeriodAwardComponent": {
+      "subject": "period-award/{PeriodAwardId}/component/{Id}", "class": ["AwardComponent"],
+      "columns": {"RewardType": "rewardType:string", "UnitScheme": "unitScheme:string", "UnitCode": "unitCode:string", "BenefitValue": "benefitValue:decimal", "Currency": "currency:string", "ValidFrom": "validFrom:date", "ValidTo": "validTo:date"},
+      "links": {"PeriodAwardId": {"p": "hasComponent", "to": "period-award/{}", "inverse": true}}
+    }
+  }
+}

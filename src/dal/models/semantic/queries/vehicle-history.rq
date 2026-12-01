@@ -1,0 +1,13 @@
+# title: Vehicle history
+# description: Chronological life of one vehicle across every provider in the network (sale, rentals, services), with the performing provider inferred from the issuing outlet.
+# params: vin (required) - 17-character VIN, e.g. SYN00000000000006
+PREFIX rm:   <https://example.org/retail-mesh/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?startedAt ?kind ?reference ?status ?provider ?outlet ?customer
+WHERE {
+  ?vehicle rm:vin ?vin ; rm:hasActivity ?a .
+  ?a rm:activityKind ?kind ; rm:officialActivityReference ?reference ; rm:activityStatus ?status ;
+     rm:startedAt ?startedAt ; rm:performedBy/rm:legalName ?provider ;
+     rm:issuingOutlet/rm:outletName ?outlet ; rm:forCustomerAccount/rm:displayName ?customer .
+}
+ORDER BY ?startedAt ?reference

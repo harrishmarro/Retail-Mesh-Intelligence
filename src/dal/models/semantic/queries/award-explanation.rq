@@ -1,0 +1,14 @@
+# title: Award explanation
+# description: Why each award was issued - beneficiary (inferred for event awards), rule, rule version, accepted evaluation and its result, and every component in its own unit.
+# params: award (optional) - award IRI
+PREFIX rm:   <https://example.org/retail-mesh/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?award ?kind ?beneficiary ?rule ?ruleVersion ?evaluation ?result ?rewardType ?value ?unit
+WHERE {
+  ?award a ?type ; rm:beneficiary/rm:legalName ?beneficiary ; rm:underRule/rm:ruleName ?rule ;
+         rm:acceptedEvaluation ?evaluation ; rm:hasComponent ?component .
+  VALUES (?type ?kind) { (rm:EventAward "Event") (rm:PeriodAward "Period") }
+  ?evaluation rm:result ?result ; rm:appliedRuleVersion ?ruleVersion .
+  ?component rm:rewardType ?rewardType ; rm:benefitValue ?value ; rm:unitCode ?unit .
+}
+ORDER BY ?kind ?award ?rewardType

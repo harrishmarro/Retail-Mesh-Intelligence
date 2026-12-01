@@ -1,0 +1,492 @@
+@prefix rm:     <https://example.org/retail-mesh/vocab#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix schema: <https://schema.org/> .
+@prefix dcterms:<http://purl.org/dc/terms/> .
+
+#################################################################
+#  Retail-Mesh Intelligence ontology (OWL 2, RL profile)
+#
+#  TBox for the Retail-Mesh knowledge graph. The ABox (instance data)
+#  is generated from the reviewed CSV dataset by
+#  src/biz/semantic/builder.py using mapping/csv-to-rdf.json and is
+#  stored in data/knowledge_graph/. Axioms are restricted to the OWL 2 RL
+#  profile so that src/biz/semantic/reasoning.py (owlrl) can materialise
+#  every entailment used by the queries in ../queries/.
+#
+#  Namespace https://example.org/ is a reserved example domain: the IRIs
+#  are stable project identifiers, not a resolvable public registry.
+#################################################################
+
+rm: a owl:Ontology ;
+    rdfs:label "Retail-Mesh Intelligence ontology"@en ;
+    dcterms:title "Retail-Mesh Intelligence ontology"@en ;
+    dcterms:description "Vehicle sale, rental and service activity across a parent company's provider network, with incentive programs, evaluations, evidence and awards."@en ;
+    owl:versionInfo "1.0.0" ;
+    owl:versionIRI <https://example.org/retail-mesh/vocab/1.0.0> ;
+    dcterms:license <https://opensource.org/licenses/MIT> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> , <https://schema.org/> .
+
+#################################################################
+#  1. Organisations and the provider network
+#################################################################
+
+rm:Organization a owl:Class ;
+    rdfs:subClassOf schema:Organization , prov:Agent ;
+    rdfs:label "Organization"@en ;
+    rdfs:comment "A legally registered business taking part in the Retail-Mesh network. (registrationJurisdiction, businessRegistrationNumber) is a composite key enforced by SHACL (shapes/knowledge-graph-shapes.ttl). owl:hasKey is deliberately not used: the owlrl reasoner evaluates it incorrectly and would merge distinct individuals."@en .
+
+rm:ParentCompany a owl:Class ;
+    rdfs:subClassOf rm:Organization ;
+    owl:disjointWith rm:Provider ;
+    rdfs:label "Parent company"@en ;
+    rdfs:comment "Vehicle brand or network owner that authorizes providers and offers incentive programs."@en .
+
+rm:Provider a owl:Class ;
+    rdfs:subClassOf rm:Organization ;
+    rdfs:label "Provider"@en ;
+    rdfs:comment "Independent dealer, rental or service business operating one or more outlets."@en .
+
+rm:Outlet a owl:Class ;
+    rdfs:subClassOf schema:Place ;
+    rdfs:label "Outlet"@en ;
+    rdfs:comment "Physical location of a provider at which vehicle activities are issued."@en .
+
+rm:Capability a owl:Class ;
+    rdfs:label "Capability"@en ;
+    rdfs:comment "Kind of work an outlet may be authorized to perform (sale, rental, service, ...)."@en .
+
+rm:Authorization a owl:Class ;
+    rdfs:label "Authorization"@en ;
+    rdfs:comment "Dated grant of permission inside the network."@en .
+
+rm:ProviderAuthorization a owl:Class ;
+    rdfs:subClassOf rm:Authorization ;
+    rdfs:label "Provider authorization"@en ;
+    rdfs:comment "A parent company authorizes a provider to join its network."@en .
+
+rm:CapabilityAuthorization a owl:Class ;
+    rdfs:subClassOf rm:Authorization ;
+    rdfs:label "Capability authorization"@en ;
+    rdfs:comment "Under a provider authorization, an outlet is granted one capability."@en .
+
+#################################################################
+#  2. Customers and identity resolution
+#################################################################
+
+rm:CustomerAccount a owl:Class ;
+    rdfs:label "Customer account"@en ;
+    rdfs:comment "A provider-local customer record. The same real customer can hold accounts at several providers."@en .
+
+rm:CustomerIdentityLink a owl:Class ;
+    rdfs:label "Customer identity link"@en ;
+    rdfs:comment "Reified claim that two provider-local accounts belong to the same customer, with its verification status and evidence."@en .
+
+#################################################################
+#  3. Vehicles and vehicle activities
+#################################################################
+
+rm:VehicleModel a owl:Class ;
+    rdfs:subClassOf schema:ProductModel ;
+    rdfs:label "Vehicle model"@en .
+
+rm:Vehicle a owl:Class ;
+    rdfs:subClassOf schema:Vehicle ;
+    rdfs:label "Vehicle"@en ;
+    rdfs:comment "Individual vehicle identified by its VIN (unique; enforced by SHACL)."@en .
+
+rm:VehicleActivity a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Vehicle activity"@en ;
+    rdfs:comment "A sale, rental or service of one vehicle, issued at one outlet for one customer account."@en .
+
+rm:Sale a owl:Class ;
+    rdfs:subClassOf rm:VehicleActivity ;
+    owl:disjointWith rm:Rental , rm:Service ;
+    rdfs:label "Sale"@en .
+
+rm:Rental a owl:Class ;
+    rdfs:subClassOf rm:VehicleActivity ;
+    owl:disjointWith rm:Service ;
+    rdfs:label "Rental"@en .
+
+rm:Service a owl:Class ;
+    rdfs:subClassOf rm:VehicleActivity ;
+    rdfs:label "Service"@en .
+
+rm:ReplacementRental a owl:Class ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty rm:replacementFor ; owl:someValuesFrom rm:Service ] ;
+    rdfs:subClassOf rm:Rental ;
+    rdfs:label "Replacement rental"@en ;
+    rdfs:comment "Defined class: any rental provided as a replacement for a service. Membership is inferred, never asserted."@en .
+
+#################################################################
+#  4. Incentive programs, rules and metrics
+#################################################################
+
+rm:IncentiveProgram a owl:Class ;
+    rdfs:label "Incentive program"@en ;
+    rdfs:comment "Partner program offered by a parent company to its providers."@en .
+
+rm:IncentiveRule a owl:Class ;
+    rdfs:label "Incentive rule"@en .
+
+rm:RuleVersion a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "Rule version"@en ;
+    rdfs:comment "Dated, immutable version of an incentive rule's conditions and reward specification."@en .
+
+rm:ProgramEnrollment a owl:Class ;
+    rdfs:label "Program enrollment"@en .
+
+rm:MetricDefinitionVersion a owl:Class ;
+    rdfs:label "Metric definition version"@en .
+
+rm:RuleMetricBinding a owl:Class ;
+    rdfs:label "Rule metric binding"@en ;
+    rdfs:comment "Reified link between a rule version and a metric, carrying the metric's role (Required, Conditional, Supporting)."@en .
+
+rm:PerformanceMeasurement a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Performance measurement"@en .
+
+rm:MeasurementContribution a owl:Class ;
+    rdfs:label "Measurement contribution"@en ;
+    rdfs:comment "Reified link recording that an activity contributed to a measurement, and in which role."@en .
+
+#################################################################
+#  5. Evaluations, evidence and awards (provenance)
+#################################################################
+
+rm:Evaluation a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Evaluation"@en ;
+    rdfs:comment "Decision whether incentive conditions were met, under one rule version."@en .
+
+rm:EventEvaluation a owl:Class ;
+    rdfs:subClassOf rm:Evaluation ;
+    owl:disjointWith rm:PeriodEvaluation ;
+    rdfs:label "Event evaluation"@en .
+
+rm:PeriodEvaluation a owl:Class ;
+    rdfs:subClassOf rm:Evaluation ;
+    rdfs:label "Period evaluation"@en .
+
+rm:QualifiedEvaluation a owl:Class ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty rm:result ; owl:hasValue "Qualified" ] ;
+    rdfs:label "Qualified evaluation"@en ;
+    rdfs:comment "Defined class: evaluations whose result is Qualified."@en .
+
+rm:EvidenceCitation a owl:Class ;
+    rdfs:label "Evidence citation"@en ;
+    rdfs:comment "Reified citation of one piece of evidence by an evaluation, with the role the evidence played."@en .
+
+rm:ActivityCitation a owl:Class ; rdfs:subClassOf rm:EvidenceCitation ; rdfs:label "Activity citation"@en .
+rm:MeasurementCitation a owl:Class ; rdfs:subClassOf rm:EvidenceCitation ; rdfs:label "Measurement citation"@en .
+rm:IdentityCitation a owl:Class ; rdfs:subClassOf rm:EvidenceCitation ; rdfs:label "Identity citation"@en .
+
+rm:Award a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Award"@en ;
+    rdfs:comment "Incentive issued to a provider. Generated by exactly one accepted evaluation."@en .
+
+rm:EventAward a owl:Class ;
+    rdfs:subClassOf rm:Award ;
+    owl:disjointWith rm:PeriodAward ;
+    rdfs:label "Event award"@en .
+
+rm:PeriodAward a owl:Class ;
+    rdfs:subClassOf rm:Award ;
+    rdfs:label "Period award"@en .
+
+rm:AwardComponent a owl:Class ;
+    rdfs:label "Award component"@en ;
+    rdfs:comment "One benefit inside an award: cash (ISO 4217 currency) or points. Units are never mixed."@en .
+
+#################################################################
+#  6. Object properties
+#################################################################
+
+# Network ---------------------------------------------------------
+rm:operatedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:Outlet ; rdfs:range rm:Provider ; rdfs:label "operated by"@en .
+rm:operatesOutlet a owl:ObjectProperty ;
+    owl:inverseOf rm:operatedBy ; rdfs:label "operates outlet"@en .
+
+rm:authorizingCompany a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:ProviderAuthorization ; rdfs:range rm:ParentCompany ; rdfs:label "authorizing company"@en .
+rm:authorizedProvider a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:ProviderAuthorization ; rdfs:range rm:Provider ; rdfs:label "authorized provider"@en .
+rm:hasProviderAuthorization a owl:ObjectProperty ;
+    owl:inverseOf rm:authorizedProvider ; rdfs:label "has provider authorization"@en .
+rm:partnerOf a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( rm:hasProviderAuthorization rm:authorizingCompany ) ;
+    rdfs:domain rm:Provider ; rdfs:range rm:ParentCompany ;
+    rdfs:label "partner of"@en ;
+    rdfs:comment "Inferred: the provider holds an authorization from the parent company."@en .
+rm:hasPartner a owl:ObjectProperty ; owl:inverseOf rm:partnerOf ; rdfs:label "has partner"@en .
+
+rm:underProviderAuthorization a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:CapabilityAuthorization ; rdfs:range rm:ProviderAuthorization ; rdfs:label "under provider authorization"@en .
+rm:atOutlet a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:CapabilityAuthorization ; rdfs:range rm:Outlet ; rdfs:label "at outlet"@en .
+rm:grantsCapability a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:CapabilityAuthorization ; rdfs:range rm:Capability ; rdfs:label "grants capability"@en .
+rm:hasCapabilityAuthorization a owl:ObjectProperty ;
+    owl:inverseOf rm:atOutlet ; rdfs:label "has capability authorization"@en .
+rm:offersCapability a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( rm:hasCapabilityAuthorization rm:grantsCapability ) ;
+    rdfs:domain rm:Outlet ; rdfs:range rm:Capability ;
+    rdfs:label "offers capability"@en ;
+    rdfs:comment "Inferred: the outlet holds a capability authorization for the capability."@en .
+
+# Customers -------------------------------------------------------
+rm:accountHeldBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:CustomerAccount ; rdfs:range rm:Provider ; rdfs:label "account held by"@en .
+rm:accountA a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:CustomerIdentityLink ; rdfs:range rm:CustomerAccount ; rdfs:label "account A"@en .
+rm:accountB a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:CustomerIdentityLink ; rdfs:range rm:CustomerAccount ; rdfs:label "account B"@en .
+rm:sameCustomerAs a owl:ObjectProperty , owl:SymmetricProperty , owl:TransitiveProperty ;
+    rdfs:domain rm:CustomerAccount ; rdfs:range rm:CustomerAccount ;
+    rdfs:label "same customer as"@en ;
+    rdfs:comment "Derived by rules/verified-identity.ru only from Verified, non-revoked identity links; symmetric and transitive closure computed by OWL RL reasoning. Pending and revoked links never produce it."@en .
+
+# Vehicles and activities ----------------------------------------
+rm:vehicleModel a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:Vehicle ; rdfs:range rm:VehicleModel ; rdfs:label "vehicle model"@en .
+rm:issuingOutlet a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf prov:atLocation ;
+    rdfs:domain rm:VehicleActivity ; rdfs:range rm:Outlet ; rdfs:label "issuing outlet"@en .
+rm:involvesVehicle a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf prov:used ;
+    rdfs:domain rm:VehicleActivity ; rdfs:range rm:Vehicle ; rdfs:label "involves vehicle"@en .
+rm:hasActivity a owl:ObjectProperty ;
+    owl:inverseOf rm:involvesVehicle ; rdfs:label "has activity"@en .
+rm:forCustomerAccount a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:VehicleActivity ; rdfs:range rm:CustomerAccount ; rdfs:label "for customer account"@en .
+rm:performedBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasAssociatedWith ;
+    owl:propertyChainAxiom ( rm:issuingOutlet rm:operatedBy ) ;
+    rdfs:range rm:Provider ;
+    rdfs:label "performed by"@en ;
+    rdfs:comment "Inferred in the knowledge graph from the issuing outlet's operator (asserted directly in fleet-engine snapshots)."@en .
+rm:replacementFor a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:Rental ; rdfs:range rm:Service ; rdfs:label "replacement for"@en .
+
+# Programs ---------------------------------------------------------
+rm:offeredBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:IncentiveProgram ; rdfs:range rm:ParentCompany ; rdfs:label "offered by"@en .
+rm:partOfProgram a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:IncentiveRule ; rdfs:range rm:IncentiveProgram ; rdfs:label "part of program"@en .
+rm:versionOf a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf prov:specializationOf ;
+    rdfs:domain rm:RuleVersion ; rdfs:range rm:IncentiveRule ; rdfs:label "version of"@en .
+rm:enrolledProgram a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:ProgramEnrollment ; rdfs:range rm:IncentiveProgram ; rdfs:label "enrolled program"@en .
+rm:enrolledProvider a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:ProgramEnrollment ; rdfs:range rm:Provider ; rdfs:label "enrolled provider"@en .
+rm:hasEnrollment a owl:ObjectProperty ; owl:inverseOf rm:enrolledProvider ; rdfs:label "has enrollment"@en .
+rm:enrolledIn a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( rm:hasEnrollment rm:enrolledProgram ) ;
+    rdfs:domain rm:Provider ; rdfs:range rm:IncentiveProgram ;
+    rdfs:label "enrolled in"@en ; rdfs:comment "Inferred from program enrollments."@en .
+
+rm:metricOwner a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:MetricDefinitionVersion ; rdfs:range rm:ParentCompany ; rdfs:label "metric owner"@en .
+rm:hasMetricBinding a owl:ObjectProperty ;
+    rdfs:domain rm:RuleVersion ; rdfs:range rm:RuleMetricBinding ; rdfs:label "has metric binding"@en .
+rm:boundMetric a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:RuleMetricBinding ; rdfs:range rm:MetricDefinitionVersion ; rdfs:label "bound metric"@en .
+rm:usesMetric a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( rm:hasMetricBinding rm:boundMetric ) ;
+    rdfs:domain rm:RuleVersion ; rdfs:range rm:MetricDefinitionVersion ;
+    rdfs:label "uses metric"@en ; rdfs:comment "Inferred shortcut through the metric binding."@en .
+
+rm:measuredProvider a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:PerformanceMeasurement ; rdfs:range rm:Provider ; rdfs:label "measured provider"@en .
+rm:measuresMetric a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:PerformanceMeasurement ; rdfs:range rm:MetricDefinitionVersion ; rdfs:label "measures metric"@en .
+rm:hasContribution a owl:ObjectProperty ;
+    rdfs:domain rm:PerformanceMeasurement ; rdfs:range rm:MeasurementContribution ; rdfs:label "has contribution"@en .
+rm:contributingActivity a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:MeasurementContribution ; rdfs:range rm:VehicleActivity ; rdfs:label "contributing activity"@en .
+rm:derivedFromActivity a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    owl:propertyChainAxiom ( rm:hasContribution rm:contributingActivity ) ;
+    rdfs:domain rm:PerformanceMeasurement ; rdfs:range rm:VehicleActivity ;
+    rdfs:label "derived from activity"@en ; rdfs:comment "Inferred: the activities a measurement was computed from."@en .
+
+# Evaluations and evidence ----------------------------------------
+rm:evaluatesActivity a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:EventEvaluation ; rdfs:range rm:VehicleActivity ; rdfs:label "evaluates activity"@en .
+rm:evaluatesProvider a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:PeriodEvaluation ; rdfs:range rm:Provider ; rdfs:label "evaluates provider"@en .
+rm:appliedRuleVersion a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf prov:used ;
+    rdfs:range rm:RuleVersion ; rdfs:label "applied rule version"@en .
+rm:hasEvidenceCitation a owl:ObjectProperty ;
+    rdfs:domain rm:Evaluation ; rdfs:range rm:EvidenceCitation ; rdfs:label "has evidence citation"@en .
+rm:citesActivity a owl:ObjectProperty ; rdfs:range rm:VehicleActivity ; rdfs:label "cites activity"@en .
+rm:citesMeasurement a owl:ObjectProperty ;
+    rdfs:domain rm:MeasurementCitation ; rdfs:range rm:PerformanceMeasurement ; rdfs:label "cites measurement"@en .
+rm:citesIdentityLink a owl:ObjectProperty ;
+    rdfs:domain rm:IdentityCitation ; rdfs:range rm:CustomerIdentityLink ; rdfs:label "cites identity link"@en .
+rm:usedActivityEvidence a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:used ;
+    owl:propertyChainAxiom ( rm:hasEvidenceCitation rm:citesActivity ) ;
+    rdfs:label "used activity evidence"@en ; rdfs:comment "Inferred shortcut: activity evidence an evaluation relied on."@en .
+rm:usedMeasurementEvidence a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:used ;
+    owl:propertyChainAxiom ( rm:hasEvidenceCitation rm:citesMeasurement ) ;
+    rdfs:label "used measurement evidence"@en .
+rm:usedIdentityEvidence a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:used ;
+    owl:propertyChainAxiom ( rm:hasEvidenceCitation rm:citesIdentityLink ) ;
+    rdfs:label "used identity evidence"@en .
+
+# Awards -----------------------------------------------------------
+rm:acceptedEvaluation a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf prov:wasGeneratedBy ;
+    rdfs:domain rm:Award ; rdfs:range rm:Evaluation ; rdfs:label "accepted evaluation"@en .
+rm:underRule a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:Award ; rdfs:range rm:IncentiveRule ; rdfs:label "under rule"@en .
+rm:awardedForActivity a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rm:EventAward ; rdfs:range rm:VehicleActivity ; rdfs:label "awarded for activity"@en .
+rm:beneficiary a owl:ObjectProperty ;
+    rdfs:range rm:Provider ;
+    owl:propertyChainAxiom ( rm:awardedForActivity rm:performedBy ) ;
+    rdfs:label "beneficiary"@en ;
+    rdfs:comment "Provider receiving the award. Asserted for period awards; inferred for event awards from the provider that performed the awarded activity."@en .
+rm:hasComponent a owl:ObjectProperty ;
+    rdfs:domain rm:Award ; rdfs:range rm:AwardComponent ; rdfs:label "has component"@en .
+
+#################################################################
+#  7. Datatype properties
+#################################################################
+
+rm:legalName a owl:DatatypeProperty ; rdfs:subPropertyOf schema:legalName ; rdfs:domain rm:Organization ; rdfs:range xsd:string ; rdfs:label "legal name"@en .
+rm:registrationJurisdiction a owl:DatatypeProperty ; rdfs:domain rm:Organization ; rdfs:range xsd:string ; rdfs:label "registration jurisdiction"@en .
+rm:businessRegistrationNumber a owl:DatatypeProperty ; rdfs:domain rm:Organization ; rdfs:range xsd:string ; rdfs:label "business registration number"@en .
+rm:outletReference a owl:DatatypeProperty ; rdfs:domain rm:Outlet ; rdfs:range xsd:string ; rdfs:label "outlet reference"@en .
+rm:outletName a owl:DatatypeProperty ; rdfs:subPropertyOf schema:name ; rdfs:domain rm:Outlet ; rdfs:range xsd:string ; rdfs:label "outlet name"@en .
+rm:address a owl:DatatypeProperty ; rdfs:domain rm:Outlet ; rdfs:range xsd:string ; rdfs:label "address"@en .
+rm:capabilityDesignation a owl:DatatypeProperty ; rdfs:domain rm:Capability ; rdfs:range xsd:string ; rdfs:label "capability designation"@en .
+rm:description a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "description"@en .
+rm:authorizationStatus a owl:DatatypeProperty ; rdfs:domain rm:Authorization ; rdfs:range xsd:string ; rdfs:label "authorization status"@en .
+rm:validFrom a owl:DatatypeProperty ; rdfs:label "valid from"@en ; rdfs:comment "xsd:date in the knowledge graph; xsd:dateTime in fleet-engine snapshots."@en .
+rm:validTo a owl:DatatypeProperty ; rdfs:label "valid to"@en ; rdfs:comment "Exclusive end; absent means open-ended."@en .
+
+rm:sourceNamespace a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "source namespace"@en .
+rm:customerReference a owl:DatatypeProperty ; rdfs:domain rm:CustomerAccount ; rdfs:range xsd:string ; rdfs:label "customer reference"@en .
+rm:displayName a owl:DatatypeProperty ; rdfs:domain rm:CustomerAccount ; rdfs:range xsd:string ; rdfs:label "display name"@en .
+rm:verificationStatus a owl:DatatypeProperty ; rdfs:domain rm:CustomerIdentityLink ; rdfs:range xsd:string ; rdfs:label "verification status"@en .
+rm:verificationMethod a owl:DatatypeProperty ; rdfs:domain rm:CustomerIdentityLink ; rdfs:range xsd:string ; rdfs:label "verification method"@en .
+rm:verifiedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime ; rdfs:label "verified at"@en .
+rm:revokedAt a owl:DatatypeProperty ; rdfs:domain rm:CustomerIdentityLink ; rdfs:range xsd:dateTime ; rdfs:label "revoked at"@en .
+rm:evidenceReference a owl:DatatypeProperty ; rdfs:domain rm:CustomerIdentityLink ; rdfs:range xsd:string ; rdfs:label "evidence reference"@en .
+
+rm:vin a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:subPropertyOf schema:vehicleIdentificationNumber ; rdfs:domain rm:Vehicle ; rdfs:range xsd:string ; rdfs:label "VIN"@en .
+rm:lifecycleStatus a owl:DatatypeProperty ; rdfs:domain rm:Vehicle ; rdfs:range xsd:string ; rdfs:label "lifecycle status"@en .
+rm:manufacturer a owl:DatatypeProperty ; rdfs:domain rm:VehicleModel ; rdfs:range xsd:string ; rdfs:label "manufacturer"@en .
+rm:catalogueNamespace a owl:DatatypeProperty ; rdfs:domain rm:VehicleModel ; rdfs:range xsd:string ; rdfs:label "catalogue namespace"@en .
+rm:manufacturerModelCode a owl:DatatypeProperty ; rdfs:domain rm:VehicleModel ; rdfs:range xsd:string ; rdfs:label "manufacturer model code"@en .
+rm:modelYear a owl:DatatypeProperty ; rdfs:domain rm:VehicleModel ; rdfs:range xsd:integer ; rdfs:label "model year"@en .
+rm:trimCode a owl:DatatypeProperty ; rdfs:domain rm:VehicleModel ; rdfs:range xsd:string ; rdfs:label "trim code"@en .
+rm:modelName a owl:DatatypeProperty ; rdfs:domain rm:VehicleModel ; rdfs:range xsd:string ; rdfs:label "model name"@en .
+
+rm:activityKind a owl:DatatypeProperty ; rdfs:domain rm:VehicleActivity ; rdfs:range xsd:string ; rdfs:label "activity kind"@en .
+rm:officialActivityReference a owl:DatatypeProperty ; rdfs:domain rm:VehicleActivity ; rdfs:range xsd:string ; rdfs:label "official activity reference"@en .
+rm:activityStatus a owl:DatatypeProperty ; rdfs:domain rm:VehicleActivity ; rdfs:range xsd:string ; rdfs:label "activity status"@en .
+rm:startedAt a owl:DatatypeProperty ; rdfs:subPropertyOf prov:startedAtTime ; rdfs:domain rm:VehicleActivity ; rdfs:range xsd:dateTime ; rdfs:label "started at"@en .
+rm:endedAt a owl:DatatypeProperty ; rdfs:subPropertyOf prov:endedAtTime ; rdfs:domain rm:VehicleActivity ; rdfs:range xsd:dateTime ; rdfs:label "ended at"@en .
+rm:recordedAt a owl:DatatypeProperty ; rdfs:domain rm:VehicleActivity ; rdfs:range xsd:dateTime ; rdfs:label "recorded at"@en .
+rm:completedAt a owl:DatatypeProperty ; rdfs:domain rm:VehicleActivity ; rdfs:range xsd:dateTime ; rdfs:label "completed at"@en .
+rm:salePrice a owl:DatatypeProperty ; rdfs:domain rm:Sale ; rdfs:range xsd:decimal ; rdfs:label "sale price"@en .
+rm:rentalCharge a owl:DatatypeProperty ; rdfs:domain rm:Rental ; rdfs:range xsd:decimal ; rdfs:label "rental charge"@en .
+rm:returnedAt a owl:DatatypeProperty ; rdfs:domain rm:Rental ; rdfs:range xsd:dateTime ; rdfs:label "returned at"@en .
+rm:replacementPurpose a owl:DatatypeProperty ; rdfs:domain rm:Rental ; rdfs:range xsd:string ; rdfs:label "replacement purpose"@en .
+rm:serviceType a owl:DatatypeProperty ; rdfs:domain rm:Service ; rdfs:range xsd:string ; rdfs:label "service type"@en .
+rm:outcome a owl:DatatypeProperty ; rdfs:domain rm:Service ; rdfs:range xsd:string ; rdfs:label "outcome"@en .
+rm:currency a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "currency"@en ; rdfs:comment "ISO 4217 code."@en .
+
+rm:programReference a owl:DatatypeProperty ; rdfs:domain rm:IncentiveProgram ; rdfs:range xsd:string ; rdfs:label "program reference"@en .
+rm:programName a owl:DatatypeProperty ; rdfs:domain rm:IncentiveProgram ; rdfs:range xsd:string ; rdfs:label "program name"@en .
+rm:activeFrom a owl:DatatypeProperty ; rdfs:domain rm:IncentiveProgram ; rdfs:range xsd:date ; rdfs:label "active from"@en .
+rm:activeTo a owl:DatatypeProperty ; rdfs:domain rm:IncentiveProgram ; rdfs:range xsd:date ; rdfs:label "active to"@en .
+rm:eventVersionPolicy a owl:DatatypeProperty ; rdfs:domain rm:IncentiveProgram ; rdfs:range xsd:string ; rdfs:label "event version policy"@en .
+rm:periodVersionPolicy a owl:DatatypeProperty ; rdfs:domain rm:IncentiveProgram ; rdfs:range xsd:string ; rdfs:label "period version policy"@en .
+rm:ruleCode a owl:DatatypeProperty ; rdfs:domain rm:IncentiveRule ; rdfs:range xsd:string ; rdfs:label "rule code"@en .
+rm:ruleName a owl:DatatypeProperty ; rdfs:domain rm:IncentiveRule ; rdfs:range xsd:string ; rdfs:label "rule name"@en .
+rm:assessmentBasis a owl:DatatypeProperty ; rdfs:domain rm:IncentiveRule ; rdfs:range xsd:string ; rdfs:label "assessment basis"@en .
+rm:effectiveFrom a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:label "effective from"@en .
+rm:effectiveTo a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:label "effective to"@en .
+rm:conditionExpression a owl:DatatypeProperty ; rdfs:domain rm:RuleVersion ; rdfs:range xsd:string ; rdfs:label "condition expression"@en .
+rm:rewardSpecification a owl:DatatypeProperty ; rdfs:domain rm:RuleVersion ; rdfs:range xsd:string ; rdfs:label "reward specification"@en .
+rm:enrollmentStatus a owl:DatatypeProperty ; rdfs:domain rm:ProgramEnrollment ; rdfs:range xsd:string ; rdfs:label "enrollment status"@en .
+rm:metricCode a owl:DatatypeProperty ; rdfs:domain rm:MetricDefinitionVersion ; rdfs:range xsd:string ; rdfs:label "metric code"@en .
+rm:metricName a owl:DatatypeProperty ; rdfs:domain rm:MetricDefinitionVersion ; rdfs:range xsd:string ; rdfs:label "metric name"@en .
+rm:definitionExpression a owl:DatatypeProperty ; rdfs:domain rm:MetricDefinitionVersion ; rdfs:range xsd:string ; rdfs:label "definition expression"@en .
+rm:unitScheme a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "unit scheme"@en .
+rm:unitCode a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "unit code"@en .
+rm:metricRole a owl:DatatypeProperty ; rdfs:domain rm:RuleMetricBinding ; rdfs:range xsd:string ; rdfs:label "metric role"@en .
+rm:periodStart a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:label "period start"@en .
+rm:periodEnd a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:label "period end"@en ; rdfs:comment "Exclusive end of the period."@en .
+rm:measuredValue a owl:DatatypeProperty ; rdfs:domain rm:PerformanceMeasurement ; rdfs:range xsd:decimal ; rdfs:label "measured value"@en .
+rm:calculatedAt a owl:DatatypeProperty ; rdfs:domain rm:PerformanceMeasurement ; rdfs:range xsd:dateTime ; rdfs:label "calculated at"@en .
+rm:contributionRole a owl:DatatypeProperty ; rdfs:domain rm:MeasurementContribution ; rdfs:range xsd:string ; rdfs:label "contribution role"@en .
+
+rm:result a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "result"@en .
+rm:reason a owl:DatatypeProperty ; rdfs:domain rm:Evaluation ; rdfs:range xsd:string ; rdfs:label "reason"@en .
+rm:qualificationDate a owl:DatatypeProperty ; rdfs:domain rm:Evaluation ; rdfs:range xsd:date ; rdfs:label "qualification date"@en .
+rm:evaluatedAt a owl:DatatypeProperty ; rdfs:subPropertyOf prov:endedAtTime ; rdfs:range xsd:dateTime ; rdfs:label "evaluated at"@en .
+rm:decisionEvidenceReference a owl:DatatypeProperty ; rdfs:domain rm:Evaluation ; rdfs:range xsd:string ; rdfs:label "decision evidence reference"@en .
+rm:evidenceRole a owl:DatatypeProperty ; rdfs:domain rm:EvidenceCitation ; rdfs:range xsd:string ; rdfs:label "evidence role"@en .
+rm:verificationOutcomeUsed a owl:DatatypeProperty ; rdfs:domain rm:IdentityCitation ; rdfs:range xsd:string ; rdfs:label "verification outcome used"@en .
+rm:verifiedAtUsed a owl:DatatypeProperty ; rdfs:domain rm:IdentityCitation ; rdfs:range xsd:dateTime ; rdfs:label "verified at (used)"@en .
+rm:evidenceReferenceUsed a owl:DatatypeProperty ; rdfs:domain rm:IdentityCitation ; rdfs:range xsd:string ; rdfs:label "evidence reference (used)"@en .
+rm:awardStatus a owl:DatatypeProperty ; rdfs:domain rm:Award ; rdfs:range xsd:string ; rdfs:label "award status"@en .
+rm:issuedAt a owl:DatatypeProperty ; rdfs:subPropertyOf prov:generatedAtTime ; rdfs:domain rm:Award ; rdfs:range xsd:dateTime ; rdfs:label "issued at"@en .
+rm:rewardType a owl:DatatypeProperty ; rdfs:domain rm:AwardComponent ; rdfs:range xsd:string ; rdfs:label "reward type"@en .
+rm:benefitValue a owl:DatatypeProperty ; rdfs:domain rm:AwardComponent ; rdfs:range xsd:decimal ; rdfs:label "benefit value"@en ; rdfs:comment "Value in the component's own unit (CAD or points), not minor units."@en .
+
+# Provenance back to the reviewed CSV source -----------------------
+rm:sourceTable a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "source table"@en ; rdfs:comment "Reviewed CSV file (relation) the node was mapped from."@en .
+rm:sourceRowId a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "source row id"@en .
+
+#################################################################
+#  8. Fleet-engine evidence snapshot terms
+#     Used by src/biz/knowledge/graph.py for per-run RDF snapshots
+#     validated with ../fleet-engine/retail-mesh-shapes.ttl.
+#################################################################
+
+rm:Fleet a owl:Class ; rdfs:label "Fleet"@en .
+rm:IncentiveEvaluation a owl:Class ; rdfs:subClassOf rm:Evaluation ; rdfs:label "Incentive evaluation (engine run)"@en .
+rm:ProviderAward a owl:Class ; rdfs:subClassOf rm:Award ; rdfs:label "Provider award (engine run)"@en .
+rm:EvidenceSnapshot a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Evidence snapshot"@en .
+rm:Check a owl:Class ; rdfs:label "Policy check"@en .
+rm:FleetMembershipEvidence a owl:Class ; rdfs:label "Fleet membership evidence"@en .
+rm:IdentityEvidence a owl:Class ; rdfs:label "Identity evidence"@en .
+rm:EnrollmentEvidence a owl:Class ; rdfs:label "Enrollment evidence"@en .
+rm:hasCheck a owl:ObjectProperty ; rdfs:domain rm:IncentiveEvaluation ; rdfs:range rm:Check ; rdfs:label "has check"@en .
+rm:citesFleet a owl:ObjectProperty ; rdfs:label "cites fleet"@en .
+rm:citesMembership a owl:ObjectProperty ; rdfs:label "cites membership"@en .
+rm:citesIdentity a owl:ObjectProperty ; rdfs:label "cites identity"@en .
+rm:citesEnrollment a owl:ObjectProperty ; rdfs:label "cites enrollment"@en .
+rm:fleet a owl:ObjectProperty ; rdfs:range rm:Fleet ; rdfs:label "fleet"@en .
+rm:vehicle a owl:ObjectProperty ; rdfs:range rm:Vehicle ; rdfs:label "vehicle"@en .
+rm:name a owl:DatatypeProperty ; rdfs:label "name"@en .
+rm:passed a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "passed"@en .
+rm:inputHash a owl:DatatypeProperty ; rdfs:label "input hash"@en .
+rm:fleetCountBeforeSale a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "fleet count before sale"@en .
+rm:sourceReference a owl:DatatypeProperty ; rdfs:label "source reference"@en .
+rm:conditionsJson a owl:DatatypeProperty ; rdfs:label "conditions JSON"@en .
+rm:rewardJson a owl:DatatypeProperty ; rdfs:label "reward JSON"@en .
+rm:amountMinor a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "amount (minor units)"@en .
+rm:verificationStatusUsed a owl:DatatypeProperty ; rdfs:label "verification status (snapshot)"@en .
+rm:accountAId a owl:DatatypeProperty ; rdfs:label "account A id (snapshot)"@en .
+rm:accountBId a owl:DatatypeProperty ; rdfs:label "account B id (snapshot)"@en .
+rm:validFromDate a owl:DatatypeProperty ; rdfs:label "valid from date (snapshot)"@en .

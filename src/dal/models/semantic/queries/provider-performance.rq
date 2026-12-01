@@ -1,0 +1,14 @@
+# title: Provider performance
+# description: Aggregated activity and revenue per provider (performer inferred via the outlet property chain).
+PREFIX rm:   <https://example.org/retail-mesh/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?provider (COUNT(DISTINCT ?a) AS ?activities) (COUNT(DISTINCT ?sale) AS ?sales)
+       (COUNT(DISTINCT ?rental) AS ?rentals) (COUNT(DISTINCT ?service) AS ?services) (SUM(?price) AS ?salesRevenueCAD)
+WHERE {
+  ?a rm:performedBy/rm:legalName ?provider .
+  OPTIONAL { ?a a rm:Sale . BIND (?a AS ?sale) OPTIONAL { ?a rm:salePrice ?price } }
+  OPTIONAL { ?a a rm:Rental . BIND (?a AS ?rental) }
+  OPTIONAL { ?a a rm:Service . BIND (?a AS ?service) }
+}
+GROUP BY ?provider
+ORDER BY DESC(?activities) ?provider

@@ -1,0 +1,13 @@
+# title: Replacement journeys
+# description: Rentals inferred to be rm:ReplacementRental (OWL defined class) with the service they covered, the provider of each side and whether the customer is the same person across providers.
+PREFIX rm:   <https://example.org/retail-mesh/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?rental ?rentalProvider ?replacementVin ?service ?serviceProvider ?servicedVin ?sameCustomer
+WHERE {
+  ?r a rm:ReplacementRental ; rm:officialActivityReference ?rental ; rm:replacementFor ?s ;
+     rm:performedBy/rm:legalName ?rentalProvider ; rm:involvesVehicle/rm:vin ?replacementVin ; rm:forCustomerAccount ?ra .
+  ?s rm:officialActivityReference ?service ; rm:performedBy/rm:legalName ?serviceProvider ;
+     rm:involvesVehicle/rm:vin ?servicedVin ; rm:forCustomerAccount ?sa .
+  BIND (?ra = ?sa || EXISTS { ?ra rm:sameCustomerAs ?sa } AS ?sameCustomer)
+}
+ORDER BY ?rental

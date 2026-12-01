@@ -1,0 +1,19 @@
+# title: Evaluation evidence
+# description: Evidence each evaluation relied on, through the inferred prov:used shortcuts (rm:usedActivityEvidence, rm:usedMeasurementEvidence, rm:usedIdentityEvidence).
+# params: evaluation (optional) - evaluation IRI
+PREFIX rm:   <https://example.org/retail-mesh/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?evaluation ?result ?evidenceKind ?evidence
+WHERE {
+  ?evaluation a rm:Evaluation ; rm:result ?result .
+  {
+    ?evaluation rm:usedActivityEvidence/rm:officialActivityReference ?evidence . BIND ("Activity" AS ?evidenceKind)
+  } UNION {
+    ?evaluation rm:usedMeasurementEvidence ?m . ?m rm:measuresMetric/rm:metricCode ?code ; rm:measuredValue ?v ; rm:periodStart ?ps .
+    BIND (CONCAT(?code, " = ", STR(?v), " (from ", STR(?ps), ")") AS ?evidence) BIND ("Measurement" AS ?evidenceKind)
+  } UNION {
+    ?evaluation rm:usedIdentityEvidence/rm:verificationStatus ?status ; rm:usedIdentityEvidence/rm:evidenceReference ?ref .
+    BIND (CONCAT(?ref, " [", ?status, "]") AS ?evidence) BIND ("Identity" AS ?evidenceKind)
+  }
+}
+ORDER BY ?evaluation ?evidenceKind ?evidence
