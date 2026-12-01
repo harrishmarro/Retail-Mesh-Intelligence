@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="670" viewBox="0 0 1000 670" font-family="Helvetica, Arial, sans-serif">
+  <title>Retail-Mesh semantic web architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <style>
+      .layer{fill:#f4f4f1;stroke:#c9c7bf}
+      .box{fill:#fff;stroke:#1a6b5a;stroke-width:1.4}
+      .file{fill:#e3f1ed;stroke:#1a6b5a;stroke-width:1}
+      .ext{fill:#fff;stroke:#888;stroke-dasharray:5 4}
+      .lname{font-size:13px;font-weight:700;fill:#1d1f21}
+      .t{font-size:13px;font-weight:700;fill:#1d1f21}
+      .s{font-size:11px;fill:#444}
+      .m{font-size:11px;fill:#1a6b5a;font-family:Menlo,Consolas,monospace}
+      .edge{stroke:#444;stroke-width:1.3;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#888;stroke-width:1.2;fill:none;stroke-dasharray:5 4;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1000" height="670" fill="#fff"/>
+
+  <!-- Presentation -->
+  <rect class="layer" x="20" y="20" width="960" height="110" rx="8"/>
+  <text class="lname" x="36" y="42">Presentation layer (ui)</text>
+  <rect class="box" x="60" y="54" width="380" height="64" rx="6"/>
+  <text class="t" x="76" y="76">Command line</text>
+  <text class="m" x="76" y="94">src/semantic_main.py</text>
+  <text class="s" x="76" y="110">build · validate · query · sparql · demo [--check] · serve · push</text>
+  <rect class="box" x="520" y="54" width="420" height="64" rx="6"/>
+  <text class="t" x="536" y="76">Knowledge-graph explorer + SPARQL 1.1 endpoint</text>
+  <text class="m" x="536" y="94">src/ui/semantic_api.py · semantic.html</text>
+  <text class="s" x="536" y="110">read-only /sparql, /api/query/&lt;name&gt;, resource browser</text>
+
+  <!-- Business -->
+  <rect class="layer" x="20" y="150" width="960" height="130" rx="8"/>
+  <text class="lname" x="36" y="172">Business layer (biz/semantic)</text>
+  <rect class="box" x="60" y="184" width="440" height="84" rx="6"/>
+  <text class="t" x="76" y="206">Knowledge-graph builder</text>
+  <text class="m" x="76" y="224">builder.py</text>
+  <text class="s" x="76" y="246">CSV → RDF mapping · SPARQL Update rules ·</text>
+  <text class="s" x="76" y="260">OWL 2 RL reasoning (owlrl) · SHACL validation (pySHACL)</text>
+  <rect class="box" x="540" y="184" width="400" height="84" rx="6"/>
+  <text class="t" x="556" y="206">Knowledge-graph services</text>
+  <text class="m" x="556" y="224">service.py</text>
+  <text class="s" x="556" y="246">provider network · vehicle history · customer identity ·</text>
+  <text class="s" x="556" y="260">award explanation · integrity checks · reproducible demo</text>
+
+  <!-- Data access -->
+  <rect class="layer" x="20" y="300" width="960" height="130" rx="8"/>
+  <text class="lname" x="36" y="322">Data access layer (dal/semantic)</text>
+  <rect class="box" x="60" y="334" width="520" height="84" rx="6"/>
+  <text class="t" x="76" y="356">Triple-store driver  (TripleStoreDriver interface)</text>
+  <text class="m" x="76" y="374">driver.py</text>
+  <text class="s" x="76" y="394">LocalTripleStore: rdflib Dataset, named graphs ontology / asserted / inferred</text>
+  <text class="s" x="76" y="410">RemoteSparqlStore: any SPARQL 1.1 endpoint (Fuseki, GraphDB, …)</text>
+  <rect class="box" x="620" y="334" width="320" height="84" rx="6"/>
+  <text class="t" x="636" y="356">Named query repository</text>
+  <text class="m" x="636" y="374">repository.py</text>
+  <text class="s" x="636" y="394">13 .rq files: SELECT, ASK, CONSTRUCT;</text>
+  <text class="s" x="636" y="410">parameters bound with SPARQL VALUES</text>
+
+  <!-- Models & data -->
+  <rect class="layer" x="20" y="450" width="960" height="190" rx="8"/>
+  <text class="lname" x="36" y="472">Models &amp; data</text>
+  <rect class="file" x="60" y="486" width="210" height="62" rx="6"/>
+  <text class="t" x="74" y="508">Ontology (TBox)</text>
+  <text class="m" x="74" y="524">ontology/retail-mesh.ttl</text>
+  <text class="s" x="74" y="540">OWL 2 RL · PROV-O · schema.org</text>
+  <rect class="file" x="285" y="486" width="200" height="62" rx="6"/>
+  <text class="t" x="299" y="508">SHACL shapes</text>
+  <text class="m" x="299" y="524">shapes/…-shapes.ttl</text>
+  <text class="s" x="299" y="540">closed-world data quality</text>
+  <rect class="file" x="715" y="486" width="225" height="62" rx="6"/>
+  <text class="t" x="729" y="508">Mapping · rules · queries</text>
+  <text class="m" x="729" y="524">mapping/ rules/ queries/</text>
+  <text class="s" x="729" y="540">CSV→RDF · identity rule · 13 .rq</text>
+  <rect class="file" x="500" y="486" width="200" height="62" rx="6"/>
+  <text class="t" x="514" y="508">Knowledge graph (ABox)</text>
+  <text class="m" x="514" y="524">data/knowledge_graph/</text>
+  <text class="s" x="514" y="540">4,341 asserted + 1,211 inferred</text>
+  <rect class="ext" x="60" y="568" width="420" height="58" rx="6"/>
+  <text class="t" x="74" y="590">Reviewed CSV dataset (574 rows) — the only input</text>
+  <text class="m" x="74" y="608">data/preprocessed/RetailMesh_Reviewed_CSV_Data.zip</text>
+  <rect class="ext" x="560" y="568" width="380" height="58" rx="6"/>
+  <text class="t" x="574" y="590" fill="#666">Not used here: relational SQLite layer</text>
+  <text class="s" x="574" y="608">Portal (src/main.py) ingests the ZIP separately.</text>
+
+  <!-- Edges -->
+  <path class="edge" d="M250 118 V184"/>
+  <path class="edge" d="M730 118 V184"/>
+  <path class="edge" d="M280 268 V334"/>
+  <path class="edge" d="M740 268 V334"/>
+  <path class="edge" d="M620 376 H582"/>
+  <path class="edge" d="M240 418 V486"/>
+  <path class="edge" d="M560 418 V486"/>
+  <path class="edge" d="M827 418 V486"/>
+  <path class="dash" d="M480 597 H520 V550"/>
+</svg>

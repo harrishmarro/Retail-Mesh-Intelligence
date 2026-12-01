@@ -1,2 +1,7 @@
 .DS_Store
 .env
+__pycache__/
+.venv/
+# Generated at first start by quickstart / src/main.py from the reviewed CSVs
+data/preprocessed/retail_mesh.db
+data/preprocessed/*.db-journal

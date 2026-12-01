@@ -7,8 +7,12 @@ from biz.incentives import migrate
 from ui.legacy import Handler
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--db',default=str(ROOT/'data/preprocessed/retail_mesh.db'));p.add_argument('--init-only',action='store_true');p.add_argument('--port',type=int,default=8000);p.add_argument('--legacy-demo',action='store_true',help='Explicit unauthenticated course demo, loopback only');a=p.parse_args()
- if not Path(a.db).exists():initialize(a.db)
+ p=argparse.ArgumentParser();p.add_argument('--db',default=str(ROOT/'data/preprocessed/retail_mesh.db'));p.add_argument('--init-only',action='store_true');p.add_argument('--port',type=int,default=8000);p.add_argument('--legacy-demo',action='store_true',help='Explicit unauthenticated course demo, loopback only');p.add_argument('--fixture-db',action='store_true',help='Create a missing database from the small historical SQL seed instead of the reviewed dataset');a=p.parse_args()
+ if not Path(a.db).exists():
+  if a.fixture_db:initialize(a.db)
+  else:
+   from biz.reviewed_database import build_reviewed_database
+   print('Creating reviewed database (574 records) at '+a.db,flush=True);build_reviewed_database(a.db)
  connection=connect(a.db)
  try:
   migrate(connection)
