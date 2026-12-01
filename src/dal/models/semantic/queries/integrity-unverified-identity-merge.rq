@@ -1,0 +1,15 @@
+# title: Integrity - unverified identity merge
+# description: ASK whether two accounts are treated as the same customer when their only direct link is Pending or Revoked. Expected answer - false.
+# expect: false
+PREFIX rm:   <https://example.org/retail-mesh/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK {
+  ?link a rm:CustomerIdentityLink ; rm:accountA ?a ; rm:accountB ?b .
+  { ?link rm:verificationStatus ?s . FILTER (?s != "Verified") } UNION { ?link rm:revokedAt ?r }
+  ?a rm:sameCustomerAs ?b .
+  FILTER NOT EXISTS {
+    ?other a rm:CustomerIdentityLink ; rm:verificationStatus "Verified" .
+    FILTER NOT EXISTS { ?other rm:revokedAt ?r2 }
+    { ?other rm:accountA ?a } UNION { ?other rm:accountB ?a }
+  }
+}

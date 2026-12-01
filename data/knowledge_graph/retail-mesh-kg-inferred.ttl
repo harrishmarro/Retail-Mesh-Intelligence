@@ -1,0 +1,1578 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rm: <https://example.org/retail-mesh/vocab#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/retail-mesh/id/event-award/1> a prov:Entity,
+        rm:Award ;
+    prov:generatedAtTime "2026-10-27T19:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy <https://example.org/retail-mesh/id/event-evaluation/1> ;
+    rm:beneficiary <https://example.org/retail-mesh/id/provider/2> .
+
+<https://example.org/retail-mesh/id/event-award/2> a prov:Entity,
+        rm:Award ;
+    prov:generatedAtTime "2026-10-27T19:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy <https://example.org/retail-mesh/id/event-evaluation/2> ;
+    rm:beneficiary <https://example.org/retail-mesh/id/provider/1> .
+
+<https://example.org/retail-mesh/id/event-award/3> a prov:Entity,
+        rm:Award ;
+    prov:generatedAtTime "2026-10-27T19:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy <https://example.org/retail-mesh/id/event-evaluation/3> ;
+    rm:beneficiary <https://example.org/retail-mesh/id/provider/2> .
+
+<https://example.org/retail-mesh/id/event-evaluation/1/activity-citation/1> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/1/activity-citation/2> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/1/identity-citation/1> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/1/identity-citation/5> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/1/measurement-citation/1> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/1/measurement-citation/2> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/2/activity-citation/3> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/2/activity-citation/4> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/2/identity-citation/2> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/2/identity-citation/6> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/2/measurement-citation/3> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/2/measurement-citation/4> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/3/activity-citation/5> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/3/activity-citation/6> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/3/identity-citation/3> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/3/identity-citation/7> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/3/measurement-citation/5> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/3/measurement-citation/6> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/4> a prov:Activity,
+        rm:Evaluation ;
+    prov:endedAtTime "2026-10-25T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/activity/19>,
+        <https://example.org/retail-mesh/id/activity/33>,
+        <https://example.org/retail-mesh/id/identity-link/29>,
+        <https://example.org/retail-mesh/id/measurement/44>,
+        <https://example.org/retail-mesh/id/measurement/72>,
+        <https://example.org/retail-mesh/id/rule-version/2> ;
+    rm:usedActivityEvidence <https://example.org/retail-mesh/id/activity/19>,
+        <https://example.org/retail-mesh/id/activity/33> ;
+    rm:usedIdentityEvidence <https://example.org/retail-mesh/id/identity-link/29> ;
+    rm:usedMeasurementEvidence <https://example.org/retail-mesh/id/measurement/44>,
+        <https://example.org/retail-mesh/id/measurement/72> .
+
+<https://example.org/retail-mesh/id/event-evaluation/4/activity-citation/7> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/4/activity-citation/8> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/4/identity-citation/4> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/4/measurement-citation/7> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/4/measurement-citation/8> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/5> a prov:Activity,
+        rm:Evaluation ;
+    prov:endedAtTime "2026-10-25T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/activity/20>,
+        <https://example.org/retail-mesh/id/activity/34>,
+        <https://example.org/retail-mesh/id/identity-link/31>,
+        <https://example.org/retail-mesh/id/measurement/102>,
+        <https://example.org/retail-mesh/id/measurement/59>,
+        <https://example.org/retail-mesh/id/rule-version/6> ;
+    rm:usedActivityEvidence <https://example.org/retail-mesh/id/activity/20>,
+        <https://example.org/retail-mesh/id/activity/34> ;
+    rm:usedIdentityEvidence <https://example.org/retail-mesh/id/identity-link/31> ;
+    rm:usedMeasurementEvidence <https://example.org/retail-mesh/id/measurement/102>,
+        <https://example.org/retail-mesh/id/measurement/59> .
+
+<https://example.org/retail-mesh/id/event-evaluation/5/activity-citation/10> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/5/activity-citation/9> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/5/identity-citation/8> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/5/measurement-citation/10> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/event-evaluation/5/measurement-citation/9> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/measurement/1> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/1> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/1> .
+
+<https://example.org/retail-mesh/id/measurement/10> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/100> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/16> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/2> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/2> .
+
+<https://example.org/retail-mesh/id/measurement/17> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/18> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/2> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/2> .
+
+<https://example.org/retail-mesh/id/measurement/19> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/2> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/20> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/21> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/4> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/4> .
+
+<https://example.org/retail-mesh/id/measurement/22> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/23> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/4> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/4> .
+
+<https://example.org/retail-mesh/id/measurement/24> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/25> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/3> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/1> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/1> .
+
+<https://example.org/retail-mesh/id/measurement/31> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/25> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/25> .
+
+<https://example.org/retail-mesh/id/measurement/32> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/33> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/34> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/25> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/25> .
+
+<https://example.org/retail-mesh/id/measurement/35> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/25> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/25> .
+
+<https://example.org/retail-mesh/id/measurement/36> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/27>,
+        <https://example.org/retail-mesh/id/activity/28> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/27>,
+        <https://example.org/retail-mesh/id/activity/28> .
+
+<https://example.org/retail-mesh/id/measurement/37> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/38> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/39> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/27>,
+        <https://example.org/retail-mesh/id/activity/28> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/27>,
+        <https://example.org/retail-mesh/id/activity/28> .
+
+<https://example.org/retail-mesh/id/measurement/4> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/40> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/27>,
+        <https://example.org/retail-mesh/id/activity/28> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/27>,
+        <https://example.org/retail-mesh/id/activity/28> .
+
+<https://example.org/retail-mesh/id/measurement/46> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/47> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/48> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/49> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/5> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/50> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/51> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/26> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/26> .
+
+<https://example.org/retail-mesh/id/measurement/52> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/53> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/54> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/26> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/26> .
+
+<https://example.org/retail-mesh/id/measurement/55> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/26> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/26> .
+
+<https://example.org/retail-mesh/id/measurement/6> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/3>,
+        <https://example.org/retail-mesh/id/activity/5> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/3>,
+        <https://example.org/retail-mesh/id/activity/5> .
+
+<https://example.org/retail-mesh/id/measurement/61> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/11> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/11> .
+
+<https://example.org/retail-mesh/id/measurement/62> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/11> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/11> .
+
+<https://example.org/retail-mesh/id/measurement/63> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/64> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/65> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/66> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/14> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/14> .
+
+<https://example.org/retail-mesh/id/measurement/67> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/14> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/14> .
+
+<https://example.org/retail-mesh/id/measurement/68> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/69> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/7> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/70> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/76> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/77> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/78> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/79> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/8> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/3>,
+        <https://example.org/retail-mesh/id/activity/5> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/3>,
+        <https://example.org/retail-mesh/id/activity/5> .
+
+<https://example.org/retail-mesh/id/measurement/80> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/81> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/12> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/12> .
+
+<https://example.org/retail-mesh/id/measurement/82> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/12> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/12> .
+
+<https://example.org/retail-mesh/id/measurement/83> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/84> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/85> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/9> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/91> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/92> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/93> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/94> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/95> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/96> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/13> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/13> .
+
+<https://example.org/retail-mesh/id/measurement/97> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/13> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/13> .
+
+<https://example.org/retail-mesh/id/measurement/98> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/99> a prov:Entity .
+
+<https://example.org/retail-mesh/id/period-award/1> a prov:Entity,
+        rm:Award ;
+    prov:generatedAtTime "2026-10-29T19:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy <https://example.org/retail-mesh/id/period-evaluation/1> .
+
+<https://example.org/retail-mesh/id/period-award/2> a prov:Entity,
+        rm:Award ;
+    prov:generatedAtTime "2026-10-29T19:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy <https://example.org/retail-mesh/id/period-evaluation/2> .
+
+<https://example.org/retail-mesh/id/period-award/3> a prov:Entity,
+        rm:Award ;
+    prov:generatedAtTime "2026-10-29T19:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy <https://example.org/retail-mesh/id/period-evaluation/3> .
+
+<https://example.org/retail-mesh/id/period-award/4> a prov:Entity,
+        rm:Award ;
+    prov:generatedAtTime "2026-10-29T19:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy <https://example.org/retail-mesh/id/period-evaluation/5> .
+
+<https://example.org/retail-mesh/id/period-award/5> a prov:Entity,
+        rm:Award ;
+    prov:generatedAtTime "2026-10-29T19:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy <https://example.org/retail-mesh/id/period-evaluation/6> .
+
+<https://example.org/retail-mesh/id/period-award/6> a prov:Entity,
+        rm:Award ;
+    prov:generatedAtTime "2026-10-29T19:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy <https://example.org/retail-mesh/id/period-evaluation/4> .
+
+<https://example.org/retail-mesh/id/period-evaluation/1/activity-citation/1> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/1/activity-citation/2> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/1/identity-citation/1> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/1/measurement-citation/1> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/1/measurement-citation/2> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/1/measurement-citation/3> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/1/measurement-citation/4> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/1/measurement-citation/5> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/2/activity-citation/3> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/2/activity-citation/4> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/2/activity-citation/5> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/2/identity-citation/2> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/2/measurement-citation/10> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/2/measurement-citation/6> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/2/measurement-citation/7> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/2/measurement-citation/8> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/2/measurement-citation/9> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/3/activity-citation/6> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/3/activity-citation/7> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/3/identity-citation/3> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/3/measurement-citation/11> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/3/measurement-citation/12> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/3/measurement-citation/13> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/3/measurement-citation/14> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/3/measurement-citation/15> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/4/activity-citation/10> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/4/activity-citation/11> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/4/activity-citation/8> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/4/activity-citation/9> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/4/identity-citation/4> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/4/measurement-citation/16> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/4/measurement-citation/17> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/4/measurement-citation/18> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/4/measurement-citation/19> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/4/measurement-citation/20> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/5/activity-citation/12> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/5/activity-citation/13> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/5/identity-citation/5> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/5/measurement-citation/21> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/5/measurement-citation/22> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/5/measurement-citation/23> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/5/measurement-citation/24> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/5/measurement-citation/25> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/6/activity-citation/14> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/6/activity-citation/15> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/6/activity-citation/16> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/6/identity-citation/6> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/6/measurement-citation/26> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/6/measurement-citation/27> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/6/measurement-citation/28> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/6/measurement-citation/29> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/6/measurement-citation/30> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/7> a prov:Activity,
+        rm:Evaluation ;
+    prov:endedAtTime "2026-10-28T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/activity/20>,
+        <https://example.org/retail-mesh/id/identity-link/33>,
+        <https://example.org/retail-mesh/id/measurement/101>,
+        <https://example.org/retail-mesh/id/measurement/102>,
+        <https://example.org/retail-mesh/id/measurement/103>,
+        <https://example.org/retail-mesh/id/measurement/104>,
+        <https://example.org/retail-mesh/id/measurement/105>,
+        <https://example.org/retail-mesh/id/rule-version/8> ;
+    rm:usedActivityEvidence <https://example.org/retail-mesh/id/activity/20> ;
+    rm:usedIdentityEvidence <https://example.org/retail-mesh/id/identity-link/33> ;
+    rm:usedMeasurementEvidence <https://example.org/retail-mesh/id/measurement/101>,
+        <https://example.org/retail-mesh/id/measurement/102>,
+        <https://example.org/retail-mesh/id/measurement/103>,
+        <https://example.org/retail-mesh/id/measurement/104>,
+        <https://example.org/retail-mesh/id/measurement/105> .
+
+<https://example.org/retail-mesh/id/period-evaluation/7/activity-citation/17> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/7/identity-citation/7> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/7/measurement-citation/31> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/7/measurement-citation/32> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/7/measurement-citation/33> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/7/measurement-citation/34> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/period-evaluation/7/measurement-citation/35> a rm:EvidenceCitation .
+
+<https://example.org/retail-mesh/id/rule-version/1> a prov:Plan ;
+    prov:specializationOf <https://example.org/retail-mesh/id/rule/1> ;
+    rm:usesMetric <https://example.org/retail-mesh/id/metric/2>,
+        <https://example.org/retail-mesh/id/metric/3>,
+        <https://example.org/retail-mesh/id/metric/4> .
+
+<https://example.org/retail-mesh/id/rule-version/3> a prov:Plan ;
+    prov:specializationOf <https://example.org/retail-mesh/id/rule/2> ;
+    rm:usesMetric <https://example.org/retail-mesh/id/metric/1>,
+        <https://example.org/retail-mesh/id/metric/2>,
+        <https://example.org/retail-mesh/id/metric/3>,
+        <https://example.org/retail-mesh/id/metric/4>,
+        <https://example.org/retail-mesh/id/metric/5> .
+
+<https://example.org/retail-mesh/id/rule-version/5> a prov:Plan ;
+    prov:specializationOf <https://example.org/retail-mesh/id/rule/3> ;
+    rm:usesMetric <https://example.org/retail-mesh/id/metric/7>,
+        <https://example.org/retail-mesh/id/metric/8>,
+        <https://example.org/retail-mesh/id/metric/9> .
+
+<https://example.org/retail-mesh/id/rule-version/7> a prov:Plan ;
+    prov:specializationOf <https://example.org/retail-mesh/id/rule/4> ;
+    rm:usesMetric <https://example.org/retail-mesh/id/metric/10>,
+        <https://example.org/retail-mesh/id/metric/6>,
+        <https://example.org/retail-mesh/id/metric/7>,
+        <https://example.org/retail-mesh/id/metric/8>,
+        <https://example.org/retail-mesh/id/metric/9> .
+
+<https://example.org/retail-mesh/id/vehicle-model/1> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/vehicle-model/10> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/vehicle-model/11> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/vehicle-model/12> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/vehicle-model/13> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/vehicle-model/14> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/vehicle-model/2> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/vehicle-model/3> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/vehicle-model/4> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/vehicle-model/5> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/vehicle-model/6> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/vehicle-model/7> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/vehicle-model/8> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/vehicle-model/9> a schema:ProductModel .
+
+<https://example.org/retail-mesh/id/activity/21> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/7> ;
+    prov:endedAtTime "2026-10-17T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-10-15T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/1> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/5> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/5> .
+
+<https://example.org/retail-mesh/id/activity/22> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/10> ;
+    prov:endedAtTime "2026-10-19T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-10-18T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/3> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/7> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/7> .
+
+<https://example.org/retail-mesh/id/activity/23> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/9> ;
+    prov:endedAtTime "2026-10-22T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-10-20T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/2> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/6> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/6> .
+
+<https://example.org/retail-mesh/id/activity/24> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/8> ;
+    prov:endedAtTime "2026-10-28T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-10-26T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/6> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/5> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/5> .
+
+<https://example.org/retail-mesh/id/activity/35> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/4> ;
+    prov:startedAtTime "2026-11-01T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/21> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/3> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/3> .
+
+<https://example.org/retail-mesh/id/capability-authorization/1> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/capability-authorization/10> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/capability-authorization/11> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/capability-authorization/12> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/capability-authorization/13> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/capability-authorization/14> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/capability-authorization/2> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/capability-authorization/3> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/capability-authorization/4> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/capability-authorization/5> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/capability-authorization/6> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/capability-authorization/7> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/capability-authorization/8> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/capability-authorization/9> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/event-evaluation/1> a prov:Activity,
+        rm:Evaluation,
+        rm:QualifiedEvaluation ;
+    prov:endedAtTime "2026-10-25T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/activity/16>,
+        <https://example.org/retail-mesh/id/activity/30>,
+        <https://example.org/retail-mesh/id/identity-link/16>,
+        <https://example.org/retail-mesh/id/identity-link/18>,
+        <https://example.org/retail-mesh/id/measurement/59>,
+        <https://example.org/retail-mesh/id/measurement/87>,
+        <https://example.org/retail-mesh/id/rule-version/6> ;
+    rm:usedActivityEvidence <https://example.org/retail-mesh/id/activity/16>,
+        <https://example.org/retail-mesh/id/activity/30> ;
+    rm:usedIdentityEvidence <https://example.org/retail-mesh/id/identity-link/16>,
+        <https://example.org/retail-mesh/id/identity-link/18> ;
+    rm:usedMeasurementEvidence <https://example.org/retail-mesh/id/measurement/59>,
+        <https://example.org/retail-mesh/id/measurement/87> .
+
+<https://example.org/retail-mesh/id/event-evaluation/2> a prov:Activity,
+        rm:Evaluation,
+        rm:QualifiedEvaluation ;
+    prov:endedAtTime "2026-10-25T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/activity/17>,
+        <https://example.org/retail-mesh/id/activity/31>,
+        <https://example.org/retail-mesh/id/identity-link/22>,
+        <https://example.org/retail-mesh/id/identity-link/23>,
+        <https://example.org/retail-mesh/id/measurement/44>,
+        <https://example.org/retail-mesh/id/measurement/72>,
+        <https://example.org/retail-mesh/id/rule-version/2> ;
+    rm:usedActivityEvidence <https://example.org/retail-mesh/id/activity/17>,
+        <https://example.org/retail-mesh/id/activity/31> ;
+    rm:usedIdentityEvidence <https://example.org/retail-mesh/id/identity-link/22>,
+        <https://example.org/retail-mesh/id/identity-link/23> ;
+    rm:usedMeasurementEvidence <https://example.org/retail-mesh/id/measurement/44>,
+        <https://example.org/retail-mesh/id/measurement/72> .
+
+<https://example.org/retail-mesh/id/event-evaluation/3> a prov:Activity,
+        rm:Evaluation,
+        rm:QualifiedEvaluation ;
+    prov:endedAtTime "2026-10-25T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/activity/18>,
+        <https://example.org/retail-mesh/id/activity/32>,
+        <https://example.org/retail-mesh/id/identity-link/25>,
+        <https://example.org/retail-mesh/id/identity-link/26>,
+        <https://example.org/retail-mesh/id/measurement/59>,
+        <https://example.org/retail-mesh/id/measurement/87>,
+        <https://example.org/retail-mesh/id/rule-version/6> ;
+    rm:usedActivityEvidence <https://example.org/retail-mesh/id/activity/18>,
+        <https://example.org/retail-mesh/id/activity/32> ;
+    rm:usedIdentityEvidence <https://example.org/retail-mesh/id/identity-link/25>,
+        <https://example.org/retail-mesh/id/identity-link/26> ;
+    rm:usedMeasurementEvidence <https://example.org/retail-mesh/id/measurement/59>,
+        <https://example.org/retail-mesh/id/measurement/87> .
+
+<https://example.org/retail-mesh/id/period-evaluation/1> a prov:Activity,
+        rm:Evaluation,
+        rm:QualifiedEvaluation ;
+    prov:endedAtTime "2026-10-28T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/activity/7>,
+        <https://example.org/retail-mesh/id/activity/9>,
+        <https://example.org/retail-mesh/id/identity-link/23>,
+        <https://example.org/retail-mesh/id/measurement/11>,
+        <https://example.org/retail-mesh/id/measurement/12>,
+        <https://example.org/retail-mesh/id/measurement/13>,
+        <https://example.org/retail-mesh/id/measurement/14>,
+        <https://example.org/retail-mesh/id/measurement/15>,
+        <https://example.org/retail-mesh/id/rule-version/4> ;
+    rm:usedActivityEvidence <https://example.org/retail-mesh/id/activity/7>,
+        <https://example.org/retail-mesh/id/activity/9> ;
+    rm:usedIdentityEvidence <https://example.org/retail-mesh/id/identity-link/23> ;
+    rm:usedMeasurementEvidence <https://example.org/retail-mesh/id/measurement/11>,
+        <https://example.org/retail-mesh/id/measurement/12>,
+        <https://example.org/retail-mesh/id/measurement/13>,
+        <https://example.org/retail-mesh/id/measurement/14>,
+        <https://example.org/retail-mesh/id/measurement/15> .
+
+<https://example.org/retail-mesh/id/period-evaluation/2> a prov:Activity,
+        rm:Evaluation,
+        rm:QualifiedEvaluation ;
+    prov:endedAtTime "2026-10-28T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/activity/10>,
+        <https://example.org/retail-mesh/id/activity/6>,
+        <https://example.org/retail-mesh/id/activity/8>,
+        <https://example.org/retail-mesh/id/identity-link/18>,
+        <https://example.org/retail-mesh/id/measurement/26>,
+        <https://example.org/retail-mesh/id/measurement/27>,
+        <https://example.org/retail-mesh/id/measurement/28>,
+        <https://example.org/retail-mesh/id/measurement/29>,
+        <https://example.org/retail-mesh/id/measurement/30>,
+        <https://example.org/retail-mesh/id/rule-version/8> ;
+    rm:usedActivityEvidence <https://example.org/retail-mesh/id/activity/10>,
+        <https://example.org/retail-mesh/id/activity/6>,
+        <https://example.org/retail-mesh/id/activity/8> ;
+    rm:usedIdentityEvidence <https://example.org/retail-mesh/id/identity-link/18> ;
+    rm:usedMeasurementEvidence <https://example.org/retail-mesh/id/measurement/26>,
+        <https://example.org/retail-mesh/id/measurement/27>,
+        <https://example.org/retail-mesh/id/measurement/28>,
+        <https://example.org/retail-mesh/id/measurement/29>,
+        <https://example.org/retail-mesh/id/measurement/30> .
+
+<https://example.org/retail-mesh/id/period-evaluation/3> a prov:Activity,
+        rm:Evaluation,
+        rm:QualifiedEvaluation ;
+    prov:endedAtTime "2026-10-28T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/activity/31>,
+        <https://example.org/retail-mesh/id/activity/33>,
+        <https://example.org/retail-mesh/id/identity-link/22>,
+        <https://example.org/retail-mesh/id/measurement/41>,
+        <https://example.org/retail-mesh/id/measurement/42>,
+        <https://example.org/retail-mesh/id/measurement/43>,
+        <https://example.org/retail-mesh/id/measurement/44>,
+        <https://example.org/retail-mesh/id/measurement/45>,
+        <https://example.org/retail-mesh/id/rule-version/4> ;
+    rm:usedActivityEvidence <https://example.org/retail-mesh/id/activity/31>,
+        <https://example.org/retail-mesh/id/activity/33> ;
+    rm:usedIdentityEvidence <https://example.org/retail-mesh/id/identity-link/22> ;
+    rm:usedMeasurementEvidence <https://example.org/retail-mesh/id/measurement/41>,
+        <https://example.org/retail-mesh/id/measurement/42>,
+        <https://example.org/retail-mesh/id/measurement/43>,
+        <https://example.org/retail-mesh/id/measurement/44>,
+        <https://example.org/retail-mesh/id/measurement/45> .
+
+<https://example.org/retail-mesh/id/period-evaluation/4> a prov:Activity,
+        rm:Evaluation,
+        rm:QualifiedEvaluation ;
+    prov:endedAtTime "2026-10-28T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/activity/29>,
+        <https://example.org/retail-mesh/id/activity/30>,
+        <https://example.org/retail-mesh/id/activity/32>,
+        <https://example.org/retail-mesh/id/activity/34>,
+        <https://example.org/retail-mesh/id/identity-link/16>,
+        <https://example.org/retail-mesh/id/measurement/56>,
+        <https://example.org/retail-mesh/id/measurement/57>,
+        <https://example.org/retail-mesh/id/measurement/58>,
+        <https://example.org/retail-mesh/id/measurement/59>,
+        <https://example.org/retail-mesh/id/measurement/60>,
+        <https://example.org/retail-mesh/id/rule-version/8> ;
+    rm:usedActivityEvidence <https://example.org/retail-mesh/id/activity/29>,
+        <https://example.org/retail-mesh/id/activity/30>,
+        <https://example.org/retail-mesh/id/activity/32>,
+        <https://example.org/retail-mesh/id/activity/34> ;
+    rm:usedIdentityEvidence <https://example.org/retail-mesh/id/identity-link/16> ;
+    rm:usedMeasurementEvidence <https://example.org/retail-mesh/id/measurement/56>,
+        <https://example.org/retail-mesh/id/measurement/57>,
+        <https://example.org/retail-mesh/id/measurement/58>,
+        <https://example.org/retail-mesh/id/measurement/59>,
+        <https://example.org/retail-mesh/id/measurement/60> .
+
+<https://example.org/retail-mesh/id/period-evaluation/5> a prov:Activity,
+        rm:Evaluation,
+        rm:QualifiedEvaluation ;
+    prov:endedAtTime "2026-10-28T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/activity/17>,
+        <https://example.org/retail-mesh/id/activity/19>,
+        <https://example.org/retail-mesh/id/identity-link/23>,
+        <https://example.org/retail-mesh/id/measurement/71>,
+        <https://example.org/retail-mesh/id/measurement/72>,
+        <https://example.org/retail-mesh/id/measurement/73>,
+        <https://example.org/retail-mesh/id/measurement/74>,
+        <https://example.org/retail-mesh/id/measurement/75>,
+        <https://example.org/retail-mesh/id/rule-version/4> ;
+    rm:usedActivityEvidence <https://example.org/retail-mesh/id/activity/17>,
+        <https://example.org/retail-mesh/id/activity/19> ;
+    rm:usedIdentityEvidence <https://example.org/retail-mesh/id/identity-link/23> ;
+    rm:usedMeasurementEvidence <https://example.org/retail-mesh/id/measurement/71>,
+        <https://example.org/retail-mesh/id/measurement/72>,
+        <https://example.org/retail-mesh/id/measurement/73>,
+        <https://example.org/retail-mesh/id/measurement/74>,
+        <https://example.org/retail-mesh/id/measurement/75> .
+
+<https://example.org/retail-mesh/id/period-evaluation/6> a prov:Activity,
+        rm:Evaluation,
+        rm:QualifiedEvaluation ;
+    prov:endedAtTime "2026-10-28T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/activity/15>,
+        <https://example.org/retail-mesh/id/activity/16>,
+        <https://example.org/retail-mesh/id/activity/18>,
+        <https://example.org/retail-mesh/id/identity-link/18>,
+        <https://example.org/retail-mesh/id/measurement/86>,
+        <https://example.org/retail-mesh/id/measurement/87>,
+        <https://example.org/retail-mesh/id/measurement/88>,
+        <https://example.org/retail-mesh/id/measurement/89>,
+        <https://example.org/retail-mesh/id/measurement/90>,
+        <https://example.org/retail-mesh/id/rule-version/8> ;
+    rm:usedActivityEvidence <https://example.org/retail-mesh/id/activity/15>,
+        <https://example.org/retail-mesh/id/activity/16>,
+        <https://example.org/retail-mesh/id/activity/18> ;
+    rm:usedIdentityEvidence <https://example.org/retail-mesh/id/identity-link/18> ;
+    rm:usedMeasurementEvidence <https://example.org/retail-mesh/id/measurement/86>,
+        <https://example.org/retail-mesh/id/measurement/87>,
+        <https://example.org/retail-mesh/id/measurement/88>,
+        <https://example.org/retail-mesh/id/measurement/89>,
+        <https://example.org/retail-mesh/id/measurement/90> .
+
+<https://example.org/retail-mesh/id/provider-authorization/1> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/provider-authorization/2> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/provider-authorization/3> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/provider-authorization/4> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/provider-authorization/5> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/provider-authorization/6> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/provider-authorization/7> a rm:Authorization .
+
+<https://example.org/retail-mesh/id/vehicle/11> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/25> ;
+    schema:vehicleIdentificationNumber "SYN00000000000011" .
+
+<https://example.org/retail-mesh/id/vehicle/12> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/26> ;
+    schema:vehicleIdentificationNumber "SYN00000000000012" .
+
+<https://example.org/retail-mesh/id/vehicle/13> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/27> ;
+    schema:vehicleIdentificationNumber "SYN00000000000013" .
+
+<https://example.org/retail-mesh/id/vehicle/14> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/28> ;
+    schema:vehicleIdentificationNumber "SYN00000000000014" .
+
+<https://example.org/retail-mesh/id/vehicle/15> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/29> ;
+    schema:vehicleIdentificationNumber "SYN00000000000015" .
+
+<https://example.org/retail-mesh/id/vehicle/16> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/30> ;
+    schema:vehicleIdentificationNumber "SYN00000000000016" .
+
+<https://example.org/retail-mesh/id/vehicle/17> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/31> ;
+    schema:vehicleIdentificationNumber "SYN00000000000017" .
+
+<https://example.org/retail-mesh/id/vehicle/18> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/32> ;
+    schema:vehicleIdentificationNumber "SYN00000000000018" .
+
+<https://example.org/retail-mesh/id/vehicle/19> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/33> ;
+    schema:vehicleIdentificationNumber "SYN00000000000019" .
+
+<https://example.org/retail-mesh/id/vehicle/20> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/34> ;
+    schema:vehicleIdentificationNumber "SYN00000000000020" .
+
+<https://example.org/retail-mesh/id/vehicle/21> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/35> ;
+    schema:vehicleIdentificationNumber "SYN00000000000021" .
+
+<https://example.org/retail-mesh/id/customer-account/1> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/11>,
+        <https://example.org/retail-mesh/id/customer-account/22> .
+
+<https://example.org/retail-mesh/id/customer-account/10> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/20>,
+        <https://example.org/retail-mesh/id/customer-account/31> .
+
+<https://example.org/retail-mesh/id/customer-account/11> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/1>,
+        <https://example.org/retail-mesh/id/customer-account/22> .
+
+<https://example.org/retail-mesh/id/customer-account/12> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/2>,
+        <https://example.org/retail-mesh/id/customer-account/23> .
+
+<https://example.org/retail-mesh/id/customer-account/13> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/24>,
+        <https://example.org/retail-mesh/id/customer-account/3> .
+
+<https://example.org/retail-mesh/id/customer-account/14> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/25>,
+        <https://example.org/retail-mesh/id/customer-account/4> .
+
+<https://example.org/retail-mesh/id/customer-account/15> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/26>,
+        <https://example.org/retail-mesh/id/customer-account/5> .
+
+<https://example.org/retail-mesh/id/customer-account/17> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/28>,
+        <https://example.org/retail-mesh/id/customer-account/7> .
+
+<https://example.org/retail-mesh/id/customer-account/18> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/29>,
+        <https://example.org/retail-mesh/id/customer-account/8> .
+
+<https://example.org/retail-mesh/id/customer-account/19> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/30>,
+        <https://example.org/retail-mesh/id/customer-account/9> .
+
+<https://example.org/retail-mesh/id/customer-account/2> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/12>,
+        <https://example.org/retail-mesh/id/customer-account/23> .
+
+<https://example.org/retail-mesh/id/customer-account/20> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/10>,
+        <https://example.org/retail-mesh/id/customer-account/31> .
+
+<https://example.org/retail-mesh/id/customer-account/22> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/1>,
+        <https://example.org/retail-mesh/id/customer-account/11> .
+
+<https://example.org/retail-mesh/id/customer-account/23> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/12>,
+        <https://example.org/retail-mesh/id/customer-account/2> .
+
+<https://example.org/retail-mesh/id/customer-account/24> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/13>,
+        <https://example.org/retail-mesh/id/customer-account/3> .
+
+<https://example.org/retail-mesh/id/customer-account/25> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/14>,
+        <https://example.org/retail-mesh/id/customer-account/4> .
+
+<https://example.org/retail-mesh/id/customer-account/26> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/15>,
+        <https://example.org/retail-mesh/id/customer-account/5> .
+
+<https://example.org/retail-mesh/id/customer-account/28> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/17>,
+        <https://example.org/retail-mesh/id/customer-account/7> .
+
+<https://example.org/retail-mesh/id/customer-account/29> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/18>,
+        <https://example.org/retail-mesh/id/customer-account/8> .
+
+<https://example.org/retail-mesh/id/customer-account/3> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/13>,
+        <https://example.org/retail-mesh/id/customer-account/24> .
+
+<https://example.org/retail-mesh/id/customer-account/30> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/19>,
+        <https://example.org/retail-mesh/id/customer-account/9> .
+
+<https://example.org/retail-mesh/id/customer-account/31> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/10>,
+        <https://example.org/retail-mesh/id/customer-account/20> .
+
+<https://example.org/retail-mesh/id/customer-account/4> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/14>,
+        <https://example.org/retail-mesh/id/customer-account/25> .
+
+<https://example.org/retail-mesh/id/customer-account/5> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/15>,
+        <https://example.org/retail-mesh/id/customer-account/26> .
+
+<https://example.org/retail-mesh/id/customer-account/7> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/17>,
+        <https://example.org/retail-mesh/id/customer-account/28> .
+
+<https://example.org/retail-mesh/id/customer-account/8> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/18>,
+        <https://example.org/retail-mesh/id/customer-account/29> .
+
+<https://example.org/retail-mesh/id/customer-account/9> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/19>,
+        <https://example.org/retail-mesh/id/customer-account/30> .
+
+<https://example.org/retail-mesh/id/measurement/101> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/20> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/20> .
+
+<https://example.org/retail-mesh/id/measurement/103> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/104> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/105> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/11> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/7>,
+        <https://example.org/retail-mesh/id/activity/9> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/7>,
+        <https://example.org/retail-mesh/id/activity/9> .
+
+<https://example.org/retail-mesh/id/measurement/12> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/13> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/7>,
+        <https://example.org/retail-mesh/id/activity/9> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/7>,
+        <https://example.org/retail-mesh/id/activity/9> .
+
+<https://example.org/retail-mesh/id/measurement/14> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/15> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/26> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/10>,
+        <https://example.org/retail-mesh/id/activity/6>,
+        <https://example.org/retail-mesh/id/activity/8> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/10>,
+        <https://example.org/retail-mesh/id/activity/6>,
+        <https://example.org/retail-mesh/id/activity/8> .
+
+<https://example.org/retail-mesh/id/measurement/27> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/28> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/10>,
+        <https://example.org/retail-mesh/id/activity/6>,
+        <https://example.org/retail-mesh/id/activity/8> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/10>,
+        <https://example.org/retail-mesh/id/activity/6>,
+        <https://example.org/retail-mesh/id/activity/8> .
+
+<https://example.org/retail-mesh/id/measurement/29> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/30> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/41> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/31>,
+        <https://example.org/retail-mesh/id/activity/33> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/31>,
+        <https://example.org/retail-mesh/id/activity/33> .
+
+<https://example.org/retail-mesh/id/measurement/42> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/43> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/45> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/31>,
+        <https://example.org/retail-mesh/id/activity/33> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/31>,
+        <https://example.org/retail-mesh/id/activity/33> .
+
+<https://example.org/retail-mesh/id/measurement/56> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/29>,
+        <https://example.org/retail-mesh/id/activity/30>,
+        <https://example.org/retail-mesh/id/activity/32>,
+        <https://example.org/retail-mesh/id/activity/34> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/29>,
+        <https://example.org/retail-mesh/id/activity/30>,
+        <https://example.org/retail-mesh/id/activity/32>,
+        <https://example.org/retail-mesh/id/activity/34> .
+
+<https://example.org/retail-mesh/id/measurement/57> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/58> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/60> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/29>,
+        <https://example.org/retail-mesh/id/activity/30>,
+        <https://example.org/retail-mesh/id/activity/32>,
+        <https://example.org/retail-mesh/id/activity/34> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/29>,
+        <https://example.org/retail-mesh/id/activity/30>,
+        <https://example.org/retail-mesh/id/activity/32>,
+        <https://example.org/retail-mesh/id/activity/34> .
+
+<https://example.org/retail-mesh/id/measurement/71> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/17>,
+        <https://example.org/retail-mesh/id/activity/19> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/17>,
+        <https://example.org/retail-mesh/id/activity/19> .
+
+<https://example.org/retail-mesh/id/measurement/73> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/74> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/75> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/86> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/15>,
+        <https://example.org/retail-mesh/id/activity/16>,
+        <https://example.org/retail-mesh/id/activity/18> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/15>,
+        <https://example.org/retail-mesh/id/activity/16>,
+        <https://example.org/retail-mesh/id/activity/18> .
+
+<https://example.org/retail-mesh/id/measurement/88> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/89> a prov:Entity .
+
+<https://example.org/retail-mesh/id/measurement/90> a prov:Entity .
+
+<https://example.org/retail-mesh/id/rule-version/2> a prov:Plan ;
+    prov:specializationOf <https://example.org/retail-mesh/id/rule/1> ;
+    rm:usesMetric <https://example.org/retail-mesh/id/metric/2>,
+        <https://example.org/retail-mesh/id/metric/3>,
+        <https://example.org/retail-mesh/id/metric/4> .
+
+<https://example.org/retail-mesh/id/vehicle/10> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/10>,
+        <https://example.org/retail-mesh/id/activity/20> ;
+    schema:vehicleIdentificationNumber "SYN00000000000010" .
+
+<https://example.org/retail-mesh/id/vehicle/4> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/14>,
+        <https://example.org/retail-mesh/id/activity/4> ;
+    schema:vehicleIdentificationNumber "SYN00000000000004" .
+
+<https://example.org/retail-mesh/id/vehicle/5> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/15>,
+        <https://example.org/retail-mesh/id/activity/5> ;
+    schema:vehicleIdentificationNumber "SYN00000000000005" .
+
+<https://example.org/retail-mesh/id/vehicle/7> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/17>,
+        <https://example.org/retail-mesh/id/activity/7> ;
+    schema:vehicleIdentificationNumber "SYN00000000000007" .
+
+<https://example.org/retail-mesh/id/vehicle/8> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/18>,
+        <https://example.org/retail-mesh/id/activity/8> ;
+    schema:vehicleIdentificationNumber "SYN00000000000008" .
+
+<https://example.org/retail-mesh/id/vehicle/9> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/19>,
+        <https://example.org/retail-mesh/id/activity/9> ;
+    schema:vehicleIdentificationNumber "SYN00000000000009" .
+
+<https://example.org/retail-mesh/id/company/1> a prov:Agent,
+        rm:Organization,
+        schema:Organization ;
+    rm:hasPartner <https://example.org/retail-mesh/id/provider/1>,
+        <https://example.org/retail-mesh/id/provider/3>,
+        <https://example.org/retail-mesh/id/provider/5> ;
+    schema:legalName "Cascadia Mobility Network Ltd." .
+
+<https://example.org/retail-mesh/id/customer-account/16> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/21>,
+        <https://example.org/retail-mesh/id/customer-account/27>,
+        <https://example.org/retail-mesh/id/customer-account/6> .
+
+<https://example.org/retail-mesh/id/customer-account/21> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/16>,
+        <https://example.org/retail-mesh/id/customer-account/27>,
+        <https://example.org/retail-mesh/id/customer-account/6> .
+
+<https://example.org/retail-mesh/id/customer-account/27> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/16>,
+        <https://example.org/retail-mesh/id/customer-account/21>,
+        <https://example.org/retail-mesh/id/customer-account/6> .
+
+<https://example.org/retail-mesh/id/customer-account/6> rm:sameCustomerAs <https://example.org/retail-mesh/id/customer-account/16>,
+        <https://example.org/retail-mesh/id/customer-account/21>,
+        <https://example.org/retail-mesh/id/customer-account/27> .
+
+<https://example.org/retail-mesh/id/outlet/2> a schema:Place ;
+    rm:hasCapabilityAuthorization <https://example.org/retail-mesh/id/capability-authorization/2> ;
+    rm:offersCapability <https://example.org/retail-mesh/id/capability/1> ;
+    schema:name "Harbourview Saanich Delivery Centre" .
+
+<https://example.org/retail-mesh/id/outlet/5> a schema:Place ;
+    rm:hasCapabilityAuthorization <https://example.org/retail-mesh/id/capability-authorization/5> ;
+    rm:offersCapability <https://example.org/retail-mesh/id/capability/2> ;
+    schema:name "Island Fleet Nanaimo Dockside" .
+
+<https://example.org/retail-mesh/id/rule-version/4> a prov:Plan ;
+    prov:specializationOf <https://example.org/retail-mesh/id/rule/2> ;
+    rm:usesMetric <https://example.org/retail-mesh/id/metric/1>,
+        <https://example.org/retail-mesh/id/metric/2>,
+        <https://example.org/retail-mesh/id/metric/3>,
+        <https://example.org/retail-mesh/id/metric/4>,
+        <https://example.org/retail-mesh/id/metric/5> .
+
+<https://example.org/retail-mesh/id/rule-version/6> a prov:Plan ;
+    prov:specializationOf <https://example.org/retail-mesh/id/rule/3> ;
+    rm:usesMetric <https://example.org/retail-mesh/id/metric/7>,
+        <https://example.org/retail-mesh/id/metric/8>,
+        <https://example.org/retail-mesh/id/metric/9> .
+
+<https://example.org/retail-mesh/id/vehicle/1> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/1>,
+        <https://example.org/retail-mesh/id/activity/11>,
+        <https://example.org/retail-mesh/id/activity/21> ;
+    schema:vehicleIdentificationNumber "SYN00000000000001" .
+
+<https://example.org/retail-mesh/id/vehicle/2> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/12>,
+        <https://example.org/retail-mesh/id/activity/2>,
+        <https://example.org/retail-mesh/id/activity/23> ;
+    schema:vehicleIdentificationNumber "SYN00000000000002" .
+
+<https://example.org/retail-mesh/id/vehicle/3> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/13>,
+        <https://example.org/retail-mesh/id/activity/22>,
+        <https://example.org/retail-mesh/id/activity/3> ;
+    schema:vehicleIdentificationNumber "SYN00000000000003" .
+
+<https://example.org/retail-mesh/id/vehicle/6> a schema:Vehicle ;
+    rm:hasActivity <https://example.org/retail-mesh/id/activity/16>,
+        <https://example.org/retail-mesh/id/activity/24>,
+        <https://example.org/retail-mesh/id/activity/6> ;
+    schema:vehicleIdentificationNumber "SYN00000000000006" .
+
+<https://example.org/retail-mesh/id/company/2> a prov:Agent,
+        rm:Organization,
+        schema:Organization ;
+    rm:hasPartner <https://example.org/retail-mesh/id/provider/2>,
+        <https://example.org/retail-mesh/id/provider/4>,
+        <https://example.org/retail-mesh/id/provider/6>,
+        <https://example.org/retail-mesh/id/provider/7> ;
+    schema:legalName "Pacific Fleet & Retail Alliance Ltd." .
+
+<https://example.org/retail-mesh/id/measurement/102> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/20> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/20> .
+
+<https://example.org/retail-mesh/id/outlet/1> a schema:Place ;
+    rm:hasCapabilityAuthorization <https://example.org/retail-mesh/id/capability-authorization/1> ;
+    rm:offersCapability <https://example.org/retail-mesh/id/capability/1> ;
+    schema:name "Harbourview Victoria Sales" .
+
+<https://example.org/retail-mesh/id/outlet/10> a schema:Place ;
+    rm:hasCapabilityAuthorization <https://example.org/retail-mesh/id/capability-authorization/13>,
+        <https://example.org/retail-mesh/id/capability-authorization/14> ;
+    rm:offersCapability <https://example.org/retail-mesh/id/capability/3>,
+        <https://example.org/retail-mesh/id/capability/5> ;
+    schema:name "EV Specialists Victoria Diagnostics" .
+
+<https://example.org/retail-mesh/id/outlet/7> a schema:Place ;
+    rm:hasCapabilityAuthorization <https://example.org/retail-mesh/id/capability-authorization/7>,
+        <https://example.org/retail-mesh/id/capability-authorization/8> ;
+    rm:offersCapability <https://example.org/retail-mesh/id/capability/3>,
+        <https://example.org/retail-mesh/id/capability/4> ;
+    schema:name "Pacific Service Burnside Centre" .
+
+<https://example.org/retail-mesh/id/outlet/8> a schema:Place ;
+    rm:hasCapabilityAuthorization <https://example.org/retail-mesh/id/capability-authorization/10>,
+        <https://example.org/retail-mesh/id/capability-authorization/9> ;
+    rm:offersCapability <https://example.org/retail-mesh/id/capability/3>,
+        <https://example.org/retail-mesh/id/capability/4> ;
+    schema:name "Pacific Service Langford Express" .
+
+<https://example.org/retail-mesh/id/rule-version/8> a prov:Plan ;
+    prov:specializationOf <https://example.org/retail-mesh/id/rule/4> ;
+    rm:usesMetric <https://example.org/retail-mesh/id/metric/10>,
+        <https://example.org/retail-mesh/id/metric/6>,
+        <https://example.org/retail-mesh/id/metric/7>,
+        <https://example.org/retail-mesh/id/metric/8>,
+        <https://example.org/retail-mesh/id/metric/9> .
+
+<https://example.org/retail-mesh/id/activity/1> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/1> ;
+    prov:endedAtTime "2026-02-10T19:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-02-10T18:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/1> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/1> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/1> .
+
+<https://example.org/retail-mesh/id/activity/11> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/7> ;
+    prov:endedAtTime "2026-03-24T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-03-22T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/1> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/5> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/5> .
+
+<https://example.org/retail-mesh/id/activity/12> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/9> ;
+    prov:endedAtTime "2026-04-04T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-04-02T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/2> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/6> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/6> .
+
+<https://example.org/retail-mesh/id/activity/13> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/10> ;
+    prov:endedAtTime "2026-04-20T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-04-18T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/3> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/7> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/7> .
+
+<https://example.org/retail-mesh/id/activity/14> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/8> ;
+    prov:endedAtTime "2026-06-05T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-06-02T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/4> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/5> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/5> .
+
+<https://example.org/retail-mesh/id/activity/2> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/3> ;
+    prov:endedAtTime "2026-03-12T18:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-03-12T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/2> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/2> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/2> .
+
+<https://example.org/retail-mesh/id/activity/3> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/2> ;
+    prov:endedAtTime "2026-04-05T18:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-04-05T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/3> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/1> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/1> .
+
+<https://example.org/retail-mesh/id/activity/4> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/3> ;
+    prov:endedAtTime "2026-05-16T18:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-05-16T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/4> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/2> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/2> .
+
+<https://example.org/retail-mesh/id/activity/5> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/1> ;
+    prov:endedAtTime "2026-06-21T18:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-06-21T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/5> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/1> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/1> .
+
+<https://example.org/retail-mesh/id/outlet/4> a schema:Place ;
+    rm:hasCapabilityAuthorization <https://example.org/retail-mesh/id/capability-authorization/4> ;
+    rm:offersCapability <https://example.org/retail-mesh/id/capability/2> ;
+    schema:name "Island Fleet Victoria Airport" .
+
+<https://example.org/retail-mesh/id/measurement/44> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/31>,
+        <https://example.org/retail-mesh/id/activity/33> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/31>,
+        <https://example.org/retail-mesh/id/activity/33> .
+
+<https://example.org/retail-mesh/id/measurement/72> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/17>,
+        <https://example.org/retail-mesh/id/activity/19> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/17>,
+        <https://example.org/retail-mesh/id/activity/19> .
+
+<https://example.org/retail-mesh/id/measurement/87> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/15>,
+        <https://example.org/retail-mesh/id/activity/16>,
+        <https://example.org/retail-mesh/id/activity/18> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/15>,
+        <https://example.org/retail-mesh/id/activity/16>,
+        <https://example.org/retail-mesh/id/activity/18> .
+
+<https://example.org/retail-mesh/id/outlet/3> a schema:Place ;
+    rm:hasCapabilityAuthorization <https://example.org/retail-mesh/id/capability-authorization/3> ;
+    rm:offersCapability <https://example.org/retail-mesh/id/capability/1> ;
+    schema:name "Westshore Nanaimo Motors" .
+
+<https://example.org/retail-mesh/id/outlet/6> a schema:Place ;
+    rm:hasCapabilityAuthorization <https://example.org/retail-mesh/id/capability-authorization/6> ;
+    rm:offersCapability <https://example.org/retail-mesh/id/capability/2> ;
+    schema:name "Victoria City Mobility Surrey Branch" .
+
+<https://example.org/retail-mesh/id/outlet/9> a schema:Place ;
+    rm:hasCapabilityAuthorization <https://example.org/retail-mesh/id/capability-authorization/11>,
+        <https://example.org/retail-mesh/id/capability-authorization/12> ;
+    rm:offersCapability <https://example.org/retail-mesh/id/capability/3>,
+        <https://example.org/retail-mesh/id/capability/4> ;
+    schema:name "North Island Nanaimo Auto Care" .
+
+<https://example.org/retail-mesh/id/activity/10> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/3> ;
+    prov:endedAtTime "2026-09-18T18:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-09-18T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/10> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/2> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/2> .
+
+<https://example.org/retail-mesh/id/activity/15> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/9> ;
+    prov:endedAtTime "2026-07-17T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-07-15T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/5> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/6> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/6> .
+
+<https://example.org/retail-mesh/id/activity/25> a prov:Activity,
+        rm:ReplacementRental ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/4> ;
+    prov:endedAtTime "2026-03-24T01:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-03-22T16:30:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/11> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/3> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/3> .
+
+<https://example.org/retail-mesh/id/activity/26> a prov:Activity,
+        rm:ReplacementRental ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/6> ;
+    prov:endedAtTime "2026-04-04T01:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-04-02T16:30:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/12> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/4> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/4> .
+
+<https://example.org/retail-mesh/id/activity/27> a prov:Activity,
+        rm:ReplacementRental ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/4> ;
+    prov:endedAtTime "2026-04-20T01:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-04-18T16:30:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/13> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/3> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/3> .
+
+<https://example.org/retail-mesh/id/activity/28> a prov:Activity,
+        rm:ReplacementRental ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/5> ;
+    prov:endedAtTime "2026-06-05T01:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-06-02T16:30:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/14> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/3> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/3> .
+
+<https://example.org/retail-mesh/id/activity/6> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/3> ;
+    prov:endedAtTime "2026-07-08T18:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-07-08T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/6> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/2> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/2> .
+
+<https://example.org/retail-mesh/id/activity/7> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/1> ;
+    prov:endedAtTime "2026-07-26T18:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-07-26T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/7> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/1> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/1> .
+
+<https://example.org/retail-mesh/id/activity/8> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/3> ;
+    prov:endedAtTime "2026-08-13T18:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-08-13T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/8> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/2> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/2> .
+
+<https://example.org/retail-mesh/id/activity/9> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/2> ;
+    prov:endedAtTime "2026-09-02T18:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-09-02T17:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/9> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/1> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/1> .
+
+<https://example.org/retail-mesh/id/provider/7> a prov:Agent,
+        rm:Organization,
+        schema:Organization ;
+    rm:enrolledIn <https://example.org/retail-mesh/id/program/2> ;
+    rm:hasEnrollment <https://example.org/retail-mesh/id/enrollment/7> ;
+    rm:hasProviderAuthorization <https://example.org/retail-mesh/id/provider-authorization/7> ;
+    rm:operatesOutlet <https://example.org/retail-mesh/id/outlet/10> ;
+    rm:partnerOf <https://example.org/retail-mesh/id/company/2> ;
+    schema:legalName "EV Specialists Victoria Ltd." .
+
+<https://example.org/retail-mesh/id/measurement/59> a prov:Entity ;
+    prov:wasDerivedFrom <https://example.org/retail-mesh/id/activity/29>,
+        <https://example.org/retail-mesh/id/activity/30>,
+        <https://example.org/retail-mesh/id/activity/32>,
+        <https://example.org/retail-mesh/id/activity/34> ;
+    rm:derivedFromActivity <https://example.org/retail-mesh/id/activity/29>,
+        <https://example.org/retail-mesh/id/activity/30>,
+        <https://example.org/retail-mesh/id/activity/32>,
+        <https://example.org/retail-mesh/id/activity/34> .
+
+<https://example.org/retail-mesh/id/activity/16> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/9> ;
+    prov:endedAtTime "2026-07-31T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-07-28T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/6> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/6> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/6> .
+
+<https://example.org/retail-mesh/id/activity/17> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/7> ;
+    prov:endedAtTime "2026-08-04T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-08-02T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/7> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/5> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/5> .
+
+<https://example.org/retail-mesh/id/activity/18> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/9> ;
+    prov:endedAtTime "2026-08-23T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-08-20T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/8> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/6> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/6> .
+
+<https://example.org/retail-mesh/id/activity/19> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/8> ;
+    prov:endedAtTime "2026-09-06T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-09-04T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/9> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/5> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/5> .
+
+<https://example.org/retail-mesh/id/activity/20> a prov:Activity ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/10> ;
+    prov:endedAtTime "2026-09-25T00:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-09-23T16:00:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/10> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/7> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/7> .
+
+<https://example.org/retail-mesh/id/activity/29> a prov:Activity,
+        rm:ReplacementRental ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/6> ;
+    prov:endedAtTime "2026-07-17T01:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-07-15T16:30:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/15> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/4> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/4> .
+
+<https://example.org/retail-mesh/id/activity/30> a prov:Activity,
+        rm:ReplacementRental ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/6> ;
+    prov:endedAtTime "2026-07-31T01:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-07-28T16:30:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/16> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/4> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/4> .
+
+<https://example.org/retail-mesh/id/activity/31> a prov:Activity,
+        rm:ReplacementRental ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/4> ;
+    prov:endedAtTime "2026-08-04T01:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-08-02T16:30:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/17> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/3> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/3> .
+
+<https://example.org/retail-mesh/id/activity/32> a prov:Activity,
+        rm:ReplacementRental ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/6> ;
+    prov:endedAtTime "2026-08-23T01:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-08-20T16:30:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/18> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/4> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/4> .
+
+<https://example.org/retail-mesh/id/activity/33> a prov:Activity,
+        rm:ReplacementRental ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/5> ;
+    prov:endedAtTime "2026-09-06T01:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-09-04T16:30:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/19> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/3> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/3> .
+
+<https://example.org/retail-mesh/id/activity/34> a prov:Activity,
+        rm:ReplacementRental ;
+    prov:atLocation <https://example.org/retail-mesh/id/outlet/6> ;
+    prov:endedAtTime "2026-09-25T01:00:00Z"^^xsd:dateTime ;
+    prov:startedAtTime "2026-09-23T16:30:00Z"^^xsd:dateTime ;
+    prov:used <https://example.org/retail-mesh/id/vehicle/20> ;
+    prov:wasAssociatedWith <https://example.org/retail-mesh/id/provider/4> ;
+    rm:performedBy <https://example.org/retail-mesh/id/provider/4> .
+
+<https://example.org/retail-mesh/id/provider/4> a prov:Agent,
+        rm:Organization,
+        schema:Organization ;
+    rm:enrolledIn <https://example.org/retail-mesh/id/program/2> ;
+    rm:hasEnrollment <https://example.org/retail-mesh/id/enrollment/4> ;
+    rm:hasProviderAuthorization <https://example.org/retail-mesh/id/provider-authorization/4> ;
+    rm:operatesOutlet <https://example.org/retail-mesh/id/outlet/6> ;
+    rm:partnerOf <https://example.org/retail-mesh/id/company/2> ;
+    schema:legalName "Victoria City Mobility Rentals Ltd." .
+
+<https://example.org/retail-mesh/id/provider/6> a prov:Agent,
+        rm:Organization,
+        schema:Organization ;
+    rm:enrolledIn <https://example.org/retail-mesh/id/program/2> ;
+    rm:hasEnrollment <https://example.org/retail-mesh/id/enrollment/6> ;
+    rm:hasProviderAuthorization <https://example.org/retail-mesh/id/provider-authorization/6> ;
+    rm:operatesOutlet <https://example.org/retail-mesh/id/outlet/9> ;
+    rm:partnerOf <https://example.org/retail-mesh/id/company/2> ;
+    schema:legalName "North Island Auto Care Ltd." .
+
+<https://example.org/retail-mesh/id/provider/1> a prov:Agent,
+        rm:Organization,
+        schema:Organization ;
+    rm:enrolledIn <https://example.org/retail-mesh/id/program/1> ;
+    rm:hasEnrollment <https://example.org/retail-mesh/id/enrollment/1> ;
+    rm:hasProviderAuthorization <https://example.org/retail-mesh/id/provider-authorization/1> ;
+    rm:operatesOutlet <https://example.org/retail-mesh/id/outlet/1>,
+        <https://example.org/retail-mesh/id/outlet/2> ;
+    rm:partnerOf <https://example.org/retail-mesh/id/company/1> ;
+    schema:legalName "Harbourview Auto Sales Ltd." .
+
+<https://example.org/retail-mesh/id/provider/2> a prov:Agent,
+        rm:Organization,
+        schema:Organization ;
+    rm:enrolledIn <https://example.org/retail-mesh/id/program/2> ;
+    rm:hasEnrollment <https://example.org/retail-mesh/id/enrollment/2> ;
+    rm:hasProviderAuthorization <https://example.org/retail-mesh/id/provider-authorization/2> ;
+    rm:operatesOutlet <https://example.org/retail-mesh/id/outlet/3> ;
+    rm:partnerOf <https://example.org/retail-mesh/id/company/2> ;
+    schema:legalName "Westshore Motor Group Ltd." .
+
+<https://example.org/retail-mesh/id/provider/3> a prov:Agent,
+        rm:Organization,
+        schema:Organization ;
+    rm:enrolledIn <https://example.org/retail-mesh/id/program/1> ;
+    rm:hasEnrollment <https://example.org/retail-mesh/id/enrollment/3> ;
+    rm:hasProviderAuthorization <https://example.org/retail-mesh/id/provider-authorization/3> ;
+    rm:operatesOutlet <https://example.org/retail-mesh/id/outlet/4>,
+        <https://example.org/retail-mesh/id/outlet/5> ;
+    rm:partnerOf <https://example.org/retail-mesh/id/company/1> ;
+    schema:legalName "Island Fleet Rentals Ltd." .
+
+<https://example.org/retail-mesh/id/provider/5> a prov:Agent,
+        rm:Organization,
+        schema:Organization ;
+    rm:enrolledIn <https://example.org/retail-mesh/id/program/1> ;
+    rm:hasEnrollment <https://example.org/retail-mesh/id/enrollment/5> ;
+    rm:hasProviderAuthorization <https://example.org/retail-mesh/id/provider-authorization/5> ;
+    rm:operatesOutlet <https://example.org/retail-mesh/id/outlet/7>,
+        <https://example.org/retail-mesh/id/outlet/8> ;
+    rm:partnerOf <https://example.org/retail-mesh/id/company/1> ;
+    schema:legalName "Pacific Service & Repair Ltd." .
+

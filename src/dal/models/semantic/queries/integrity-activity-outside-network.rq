@@ -1,0 +1,14 @@
+# title: Integrity - activity outside authorized capability
+# description: ASK whether any activity was issued at an outlet that is not authorized for that kind of activity (Sale needs VehicleSale, Rental needs VehicleRental, Service needs VehicleService or WarrantyRepair). Expected answer - false.
+# expect: false
+PREFIX rm:   <https://example.org/retail-mesh/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK {
+  ?a rm:activityKind ?kind ; rm:issuingOutlet ?o .
+  VALUES (?kind ?needed) { ("Sale" "VehicleSale") ("Rental" "VehicleRental") ("Service" "VehicleService") ("Service" "WarrantyRepair") }
+  FILTER NOT EXISTS {
+    VALUES (?kind2 ?ok) { ("Sale" "VehicleSale") ("Rental" "VehicleRental") ("Service" "VehicleService") ("Service" "WarrantyRepair") }
+    FILTER (?kind2 = ?kind)
+    ?o rm:offersCapability/rm:capabilityDesignation ?ok .
+  }
+}

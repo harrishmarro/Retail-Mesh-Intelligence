@@ -1,0 +1,24 @@
+# title: Provider subgraph
+# description: CONSTRUCT a self-contained RDF graph for one provider - its outlets, authorizations, activities, vehicles and awards - for exchange with a partner system.
+# params: provider (required) - provider legal name, e.g. Harbourview Auto Sales Ltd.
+PREFIX rm:   <https://example.org/retail-mesh/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+CONSTRUCT {
+  ?p a rm:Provider ; rm:legalName ?providerName ; rm:partnerOf ?company ; rm:operatesOutlet ?o .
+  ?company a rm:ParentCompany ; rm:legalName ?companyName .
+  ?o a rm:Outlet ; rm:outletName ?outletName ; rm:offersCapability ?cap .
+  ?cap a rm:Capability ; rm:capabilityDesignation ?capName .
+  ?a a ?kindClass ; rm:officialActivityReference ?ref ; rm:startedAt ?start ; rm:issuingOutlet ?o ; rm:involvesVehicle ?v .
+  ?v a rm:Vehicle ; rm:vin ?vin .
+  ?award a rm:Award ; rm:beneficiary ?p ; rm:issuedAt ?issued .
+}
+WHERE {
+  ?p a rm:Provider ; rm:legalName ?provider .
+  BIND (?provider AS ?providerName)
+  ?p rm:partnerOf ?company . ?company rm:legalName ?companyName .
+  OPTIONAL { ?p rm:operatesOutlet ?o . ?o rm:outletName ?outletName .
+             OPTIONAL { ?o rm:offersCapability ?cap . ?cap rm:capabilityDesignation ?capName } }
+  OPTIONAL { ?a rm:performedBy ?p ; rm:officialActivityReference ?ref ; rm:startedAt ?start ; rm:issuingOutlet ?o ; rm:involvesVehicle ?v .
+             ?a a ?kindClass . VALUES ?kindClass { rm:Sale rm:Rental rm:Service } ?v rm:vin ?vin }
+  OPTIONAL { ?award rm:beneficiary ?p ; rm:issuedAt ?issued }
+}

@@ -1,0 +1,11 @@
+# title: Cross-provider customers
+# description: Customer accounts held at different providers that belong to the same customer. rm:sameCustomerAs comes from verified, non-revoked identity links (rule) and its symmetric/transitive closure (OWL RL); pending and revoked links never appear.
+PREFIX rm:   <https://example.org/retail-mesh/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?customer ?providerA ?accountA ?providerB ?accountB
+WHERE {
+  ?a rm:sameCustomerAs ?b ; rm:displayName ?customer ; rm:customerReference ?accountA ; rm:accountHeldBy/rm:legalName ?providerA .
+  ?b rm:customerReference ?accountB ; rm:accountHeldBy/rm:legalName ?providerB .
+  FILTER (?a != ?b && STR(?a) < STR(?b))
+}
+ORDER BY ?customer ?providerA ?providerB

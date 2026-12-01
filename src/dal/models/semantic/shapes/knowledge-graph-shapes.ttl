@@ -1,0 +1,129 @@
+@prefix rm:   <https://example.org/retail-mesh/vocab#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# SHACL constraints for the Retail-Mesh knowledge graph (asserted + inferred).
+# The ontology states what terms mean (open world); these shapes state what a
+# complete, publishable record must contain (closed-world data quality).
+
+rm:OrganizationShape a sh:NodeShape ;
+  sh:targetClass rm:ParentCompany , rm:Provider ;
+  sh:property [ sh:path rm:legalName ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path rm:registrationJurisdiction ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[A-Z]{2}(-[A-Z0-9]{1,3})?$" ] ;
+  sh:property [ sh:path rm:businessRegistrationNumber ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:sparql [
+    sh:message "Another organization of the same class has the same registration jurisdiction and number." ;
+    sh:prefixes rm:PrefixDeclarations ;
+    sh:select """SELECT $this WHERE {
+      $this a ?cls ; rm:registrationJurisdiction ?j ; rm:businessRegistrationNumber ?n .
+      ?other a ?cls ; rm:registrationJurisdiction ?j ; rm:businessRegistrationNumber ?n .
+      FILTER (?cls IN (rm:ParentCompany, rm:Provider) && ?other != $this) }""" ] .
+
+rm:OutletShape a sh:NodeShape ;
+  sh:targetClass rm:Outlet ;
+  sh:property [ sh:path rm:operatedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:Provider ] ;
+  sh:property [ sh:path rm:outletName ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+rm:ProviderAuthorizationShape a sh:NodeShape ;
+  sh:targetClass rm:ProviderAuthorization ;
+  sh:property [ sh:path rm:authorizingCompany ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:ParentCompany ] ;
+  sh:property [ sh:path rm:authorizedProvider ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:Provider ] ;
+  sh:property [ sh:path rm:validFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path rm:authorizationStatus ; sh:in ( "Active" "Suspended" "Ended" ) ] .
+
+rm:CapabilityAuthorizationShape a sh:NodeShape ;
+  sh:targetClass rm:CapabilityAuthorization ;
+  sh:property [ sh:path rm:atOutlet ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:Outlet ] ;
+  sh:property [ sh:path rm:grantsCapability ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:Capability ] ;
+  sh:property [ sh:path rm:underProviderAuthorization ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:ProviderAuthorization ] ;
+  sh:sparql [
+    sh:message "Capability authorization is for an outlet that is not operated by the authorized provider." ;
+    sh:prefixes rm:PrefixDeclarations ;
+    sh:select """SELECT $this WHERE {
+      $this rm:atOutlet/rm:operatedBy ?operator ; rm:underProviderAuthorization/rm:authorizedProvider ?provider .
+      FILTER (?operator != ?provider) }""" ] .
+
+rm:CustomerIdentityLinkShape a sh:NodeShape ;
+  sh:targetClass rm:CustomerIdentityLink ;
+  sh:property [ sh:path rm:accountA ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:CustomerAccount ] ;
+  sh:property [ sh:path rm:accountB ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:CustomerAccount ; sh:disjoint rm:accountA ] ;
+  sh:property [ sh:path rm:verificationStatus ; sh:minCount 1 ; sh:in ( "Verified" "Pending" "Revoked" ) ] .
+
+rm:VehicleShape a sh:NodeShape ;
+  sh:targetClass rm:Vehicle ;
+  sh:property [ sh:path rm:vin ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[A-HJ-NPR-Z0-9]{17}$" ] ;
+  sh:property [ sh:path rm:vehicleModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:VehicleModel ] ;
+  sh:sparql [
+    sh:message "VIN is used by more than one vehicle." ;
+    sh:prefixes rm:PrefixDeclarations ;
+    sh:select """SELECT $this WHERE { $this rm:vin ?vin . ?other a rm:Vehicle ; rm:vin ?vin . FILTER (?other != $this) }""" ] .
+
+rm:VehicleActivityShape a sh:NodeShape ;
+  sh:targetClass rm:VehicleActivity ;
+  sh:property [ sh:path rm:issuingOutlet ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:Outlet ] ;
+  sh:property [ sh:path rm:involvesVehicle ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:Vehicle ] ;
+  sh:property [ sh:path rm:forCustomerAccount ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:CustomerAccount ] ;
+  sh:property [ sh:path rm:performedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:Provider ;
+                sh:message "Every activity must resolve (by reasoning) to exactly one performing provider." ] ;
+  sh:property [ sh:path rm:officialActivityReference ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path rm:activityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "Sale" "Rental" "Service" ) ] ;
+  sh:property [ sh:path rm:activityStatus ; sh:in ( "Completed" "InProgress" "Cancelled" ) ] ;
+  sh:property [ sh:path rm:startedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+  sh:property [ sh:path rm:startedAt ; sh:lessThanOrEquals rm:endedAt ] ;
+  sh:xone ( [ sh:class rm:Sale ] [ sh:class rm:Rental ] [ sh:class rm:Service ] ) ;
+  sh:sparql [
+    sh:message "rm:activityKind disagrees with the activity's subtype." ;
+    sh:prefixes rm:PrefixDeclarations ;
+    sh:select """SELECT $this WHERE {
+      $this rm:activityKind ?kind .
+      FILTER NOT EXISTS { $this a ?type . FILTER (?type = IRI(CONCAT(STR(rm:), ?kind))) } }""" ] .
+
+rm:SaleShape a sh:NodeShape ;
+  sh:targetClass rm:Sale ;
+  sh:property [ sh:path rm:salePrice ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
+  sh:property [ sh:path rm:currency ; sh:minCount 1 ; sh:pattern "^[A-Z]{3}$" ] .
+
+rm:RentalShape a sh:NodeShape ;
+  sh:targetClass rm:Rental ;
+  sh:property [ sh:path rm:rentalCharge ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path rm:replacementFor ; sh:maxCount 1 ; sh:class rm:Service ] .
+
+rm:ReplacementRentalShape a sh:NodeShape ;
+  sh:targetClass rm:ReplacementRental ;
+  sh:sparql [
+    sh:message "A replacement rental must be for the same customer and use a different vehicle than the serviced one." ;
+    sh:prefixes rm:PrefixDeclarations ;
+    sh:select """SELECT $this WHERE {
+      $this rm:replacementFor ?coveredActivity ; rm:involvesVehicle ?rv ; rm:forCustomerAccount ?ra .
+      ?coveredActivity rm:involvesVehicle ?sv ; rm:forCustomerAccount ?sa .
+      FILTER (?rv = ?sv || (?ra != ?sa && NOT EXISTS { ?ra rm:sameCustomerAs ?sa })) }""" ] .
+
+rm:EvaluationShape a sh:NodeShape ;
+  sh:targetClass rm:EventEvaluation , rm:PeriodEvaluation ;
+  sh:property [ sh:path rm:result ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "Qualified" "Rejected" ) ] ;
+  sh:property [ sh:path rm:appliedRuleVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:RuleVersion ] ;
+  sh:property [ sh:path rm:evaluatedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+
+rm:AwardShape a sh:NodeShape ;
+  sh:targetClass rm:EventAward , rm:PeriodAward ;
+  sh:property [ sh:path rm:acceptedEvaluation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:QualifiedEvaluation ;
+                sh:message "An award must be generated by exactly one Qualified evaluation." ] ;
+  sh:property [ sh:path rm:beneficiary ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:Provider ] ;
+  sh:property [ sh:path rm:hasComponent ; sh:minCount 1 ; sh:class rm:AwardComponent ] ;
+  sh:property [ sh:path rm:underRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rm:IncentiveRule ] .
+
+rm:AwardComponentShape a sh:NodeShape ;
+  sh:targetClass rm:AwardComponent ;
+  sh:property [ sh:path rm:rewardType ; sh:minCount 1 ; sh:in ( "Cash" "Points" ) ] ;
+  sh:property [ sh:path rm:benefitValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
+  sh:sparql [
+    sh:message "Cash components need an ISO 4217 currency; points components must not carry one." ;
+    sh:prefixes rm:PrefixDeclarations ;
+    sh:select """SELECT $this WHERE {
+      $this rm:rewardType ?type .
+      OPTIONAL { $this rm:currency ?currency }
+      FILTER ((?type = "Cash" && !BOUND(?currency)) || (?type = "Points" && BOUND(?currency))) }""" ] .
+
+rm:PrefixDeclarations a sh:PrefixDeclarations ;
+  sh:declare [ sh:prefix "rm" ; sh:namespace "https://example.org/retail-mesh/vocab#"^^xsd:anyURI ] .

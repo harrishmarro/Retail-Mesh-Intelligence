@@ -1,0 +1,72 @@
+{
+  "name": "Retail-Mesh knowledge graph",
+  "ontology": {
+    "path": "src/dal/models/semantic/ontology/retail-mesh.ttl",
+    "version": "1.0.0",
+    "sha256": "4be34bcdb0a20baf6212326b0cc301f41717fc249adef6aa9e9223f810738dcc",
+    "triples": 829
+  },
+  "source": {
+    "path": "data/preprocessed/RetailMesh_Reviewed_CSV_Data.zip",
+    "sha256": "5c19bd2f35513c21ad703e06d534772c1e47730afb4b74324ff2afe08d47f8d5",
+    "tables": 35,
+    "rows": 574
+  },
+  "mapping": {
+    "path": "src/dal/models/semantic/mapping/csv-to-rdf.json",
+    "version": "1.0.0",
+    "sha256": "08acab90d41b75cbf6e2d08188e4792acd490ca44aa17c4b0143f102c1b7e118"
+  },
+  "graphs": {
+    "asserted": {
+      "path": "data/knowledge_graph/retail-mesh-kg.ttl",
+      "triples": 4341,
+      "sha256": "68a5d686f560f8c4677ce1c62c5d811e277f5579dbe97185780696d51a53b7b2"
+    },
+    "inferred": {
+      "path": "data/knowledge_graph/retail-mesh-kg-inferred.ttl",
+      "triples": 1211,
+      "sha256": "d473d0c84dfdb606e73b581b1c4be644badb8e390b342959a1ea06d1d61035b3",
+      "from_rules": 31,
+      "reasoner": "owlrl OWL 2 RL"
+    }
+  },
+  "instances": {
+    "ActivityCitation": 27,
+    "AwardComponent": 14,
+    "Capability": 5,
+    "CapabilityAuthorization": 14,
+    "CustomerAccount": 31,
+    "CustomerIdentityLink": 33,
+    "EventAward": 3,
+    "EventEvaluation": 5,
+    "IdentityCitation": 15,
+    "IncentiveProgram": 2,
+    "IncentiveRule": 4,
+    "MeasurementCitation": 45,
+    "MeasurementContribution": 70,
+    "MetricDefinitionVersion": 10,
+    "Outlet": 10,
+    "ParentCompany": 2,
+    "PerformanceMeasurement": 105,
+    "PeriodAward": 6,
+    "PeriodEvaluation": 7,
+    "ProgramEnrollment": 7,
+    "Provider": 7,
+    "ProviderAuthorization": 7,
+    "QualifiedEvaluation": 9,
+    "Rental": 11,
+    "ReplacementRental": 10,
+    "RuleMetricBinding": 32,
+    "RuleVersion": 8,
+    "Sale": 10,
+    "Service": 14,
+    "Vehicle": 21,
+    "VehicleActivity": 35,
+    "VehicleModel": 14
+  },
+  "validation": {
+    "shapes": "src/dal/models/semantic/shapes/knowledge-graph-shapes.ttl",
+    "conforms": true
+  }
+}

@@ -1,0 +1,22 @@
+# title: Journey overview
+# description: Reproduces the relational JourneyOverview report (data/preprocessed/csv/JourneyOverview.csv) directly from the knowledge graph.
+PREFIX rm:   <https://example.org/retail-mesh/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?OfficialActivityReference ?ActivityKind ?ActivityStatus ?StartedAt ?EndedAt ?Provider ?OutletName
+       ?ProviderLocalCustomerAccount ?VIN ?Manufacturer ?ModelName ?ModelYear ?ServiceType ?Outcome
+       ?ReplacementPurpose ?ReplacementForService
+WHERE {
+  ?a rm:officialActivityReference ?OfficialActivityReference ; rm:activityKind ?ActivityKind ;
+     rm:activityStatus ?ActivityStatus ; rm:startedAt ?StartedAt ;
+     rm:performedBy/rm:legalName ?Provider ; rm:issuingOutlet/rm:outletName ?OutletName ;
+     rm:forCustomerAccount/rm:displayName ?ProviderLocalCustomerAccount ;
+     rm:involvesVehicle ?v .
+  ?v rm:vin ?VIN ; rm:vehicleModel ?m .
+  ?m rm:manufacturer ?Manufacturer ; rm:modelName ?ModelName ; rm:modelYear ?ModelYear .
+  OPTIONAL { ?a rm:endedAt ?EndedAt }
+  OPTIONAL { ?a rm:serviceType ?ServiceType }
+  OPTIONAL { ?a rm:outcome ?Outcome }
+  OPTIONAL { ?a rm:replacementPurpose ?ReplacementPurpose }
+  OPTIONAL { ?a rm:replacementFor/rm:officialActivityReference ?ReplacementForService }
+}
+ORDER BY ?StartedAt ?OfficialActivityReference

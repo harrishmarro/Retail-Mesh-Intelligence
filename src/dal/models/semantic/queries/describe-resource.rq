@@ -1,0 +1,7 @@
+# title: Describe resource
+# description: Every asserted and inferred statement about one resource, outgoing and incoming (a symmetric concise description, written as CONSTRUCT so it behaves identically on every SPARQL store).
+# params: iri (required) - resource IRI, e.g. https://example.org/retail-mesh/id/event-award/1
+CONSTRUCT { ?iri ?p ?o . ?s ?q ?iri . }
+WHERE {
+  { ?iri ?p ?o } UNION { ?s ?q ?iri }
+}

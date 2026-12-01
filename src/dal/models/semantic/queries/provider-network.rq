@@ -1,0 +1,14 @@
+# title: Provider network
+# description: Each parent company's partner providers, their outlets and the capabilities each outlet offers. Uses inferred rm:partnerOf and rm:offersCapability (OWL property chains).
+# params: company (optional) - company legal name
+PREFIX rm:   <https://example.org/retail-mesh/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?company ?provider ?outlet (GROUP_CONCAT(DISTINCT ?capability; separator=", ") AS ?capabilities)
+WHERE {
+  ?p rm:partnerOf ?c ; rm:legalName ?provider ; rm:operatesOutlet ?o .
+  ?c rm:legalName ?company .
+  ?o rm:outletName ?outlet .
+  OPTIONAL { ?o rm:offersCapability/rm:capabilityDesignation ?capability }
+}
+GROUP BY ?company ?provider ?outlet
+ORDER BY ?company ?provider ?outlet

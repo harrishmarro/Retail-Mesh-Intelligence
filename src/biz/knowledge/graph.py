@@ -47,7 +47,7 @@ def build_graph(snapshot):
 def validate_graph(graph):
  try:from pyshacl import validate
  except ImportError:raise ValueError('Install knowledge dependencies: python3 -m pip install -r requirements-knowledge.txt')
- conforms,report,text=validate(graph,shacl_graph=str(ROOT/'src/dal/models/semantic/retail-mesh-shapes.ttl'),inference='none',meta_shacl=True,advanced=False)
+ conforms,report,text=validate(graph,shacl_graph=str(ROOT/'src/dal/models/semantic/fleet-engine/retail-mesh-shapes.ttl'),inference='none',meta_shacl=True,advanced=False)
  return {'conforms':bool(conforms),'report':text,'triples':len(graph)}
 
 def graph_answer(snapshot,question):
